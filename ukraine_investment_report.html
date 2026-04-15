@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Інвестиційні можливості в Україні 2025–2026</title>
+<style>
+  :root {
+    --bg: #f6f8fa; --bg2: #ffffff; --bg3: #eaeef2; --border: #d0d7de;
+    --text: #1f2328; --muted: #57606a; --accent: #005bbb; --blue: #005bbb;
+    --blue-lt: #e8f0fb; --green: #1a7f37; --yellow: #ffd700; --yellow-lt: #fffbe6;
+    --orange: #9a6700; --red: #cf222e; --purple: #6639ba; --teal: #0a7480;
+    --tier-a: #1a7f37; --tier-b: #005bbb; --tier-c: #9a6700; --tier-d: #cf222e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .header { background: linear-gradient(135deg, #005bbb 0%, #003d82 100%); border-bottom: 1px solid var(--border); padding: 48px 24px 36px; text-align: center; position: relative; overflow: hidden; }
+  .header::after { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 70%); pointer-events: none; }
+  .header-badge { display: inline-block; background: var(--yellow); color: #003d82; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 14px; border-radius: 20px; margin-bottom: 16px; }
+  .header h1 { font-size: 28px; font-weight: 700; color: #ffffff; margin-bottom: 8px; line-height: 1.3; }
+  .header h2 { font-size: 16px; color: rgba(255,255,255,0.75); font-weight: 400; margin-bottom: 28px; }
+  .header-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .header-stat-val { display: block; font-size: 22px; font-weight: 700; color: var(--yellow); }
+  .header-stat-lbl { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  .stats-bar { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border-top: 1px solid var(--border); border-bottom: 2px solid var(--blue); }
+  .stat-item { flex: 1; min-width: 160px; background: var(--bg2); padding: 20px 24px; text-align: center; }
+  .stat-value { font-size: 26px; font-weight: 700; color: var(--accent); display: block; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  .section-title .icon { font-size: 22px; }
+  .section-desc { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+  .scoring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .scoring-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .scoring-card .dim-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .scoring-card .dim-pts { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .scoring-card .dim-metrics { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  .tier-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  .tier-table th { background: var(--bg3); padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+  .tier-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .tier-table tr:last-child td { border-bottom: none; }
+  .tier-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-weight: 700; font-size: 13px; }
+  .tier-A { background: rgba(26,127,55,0.1); color: var(--tier-a); border: 1px solid rgba(26,127,55,0.3); }
+  .tier-B { background: var(--blue-lt); color: var(--tier-b); border: 1px solid rgba(0,91,187,0.25); }
+  .tier-C { background: var(--yellow-lt); color: var(--tier-c); border: 1px solid rgba(154,103,0,0.25); }
+  .tier-D { background: rgba(207,34,46,0.08); color: var(--tier-d); border: 1px solid rgba(207,34,46,0.25); }
+
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  .summary-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+  .summary-table thead tr { background: var(--bg3); }
+  .summary-table th { padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; user-select: none; white-space: nowrap; }
+  .summary-table th:hover { color: var(--text); }
+  .summary-table th .sort-arrow { margin-left: 4px; opacity: 0.4; }
+  .summary-table th.active .sort-arrow { opacity: 1; color: var(--accent); }
+  .summary-table td { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+  .summary-table tr:hover td { background: var(--blue-lt); }
+  .score-num { font-size: 18px; font-weight: 700; }
+  .score-A { color: var(--tier-a); }
+  .score-B { color: var(--tier-b); }
+  .score-C { color: var(--tier-c); }
+  .sector-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .s-defense { background: rgba(207,34,46,0.08); color: #cf222e; border:1px solid rgba(207,34,46,0.2); }
+  .s-energy  { background: rgba(26,127,55,0.08); color: #1a7f37; border:1px solid rgba(26,127,55,0.2); }
+  .s-agri    { background: rgba(10,116,128,0.08); color: #0a7480; border:1px solid rgba(10,116,128,0.2); }
+  .s-tech    { background: var(--blue-lt); color: var(--blue); border:1px solid rgba(0,91,187,0.2); }
+  .s-fund    { background: rgba(154,103,0,0.08); color: #9a6700; border:1px solid rgba(154,103,0,0.2); }
+  .s-pharma  { background: rgba(102,57,186,0.08); color: #6639ba; border:1px solid rgba(102,57,186,0.2); }
+  .risk-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+  .risk-low    { background: rgba(26,127,55,0.1); color: #1a7f37; border:1px solid rgba(26,127,55,0.2); }
+  .risk-medium { background: rgba(154,103,0,0.1); color: #9a6700; border:1px solid rgba(154,103,0,0.2); }
+  .risk-high   { background: rgba(207,34,46,0.1); color: #cf222e; border:1px solid rgba(207,34,46,0.2); }
+
+  .sector-header { display: flex; align-items: center; gap: 12px; margin: 40px 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+  .sector-header h3 { font-size: 18px; font-weight: 700; }
+  .sector-count { background: var(--bg3); color: var(--muted); font-size: 12px; padding: 2px 8px; border-radius: 10px; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 16px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s; }
+  .card:hover { border-color: rgba(0,91,187,0.4); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .card-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .card-subtitle { font-size: 12px; color: var(--muted); }
+  .card-score-box { text-align: center; flex-shrink: 0; }
+  .card-score-big { font-size: 32px; font-weight: 800; line-height: 1; }
+  .card-tier-label { font-size: 11px; font-weight: 600; margin-top: 2px; }
+  .card-body { padding: 16px 20px; }
+  .card-section { margin-bottom: 14px; }
+  .card-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 8px; }
+  .card-desc { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 4px; font-size: 11px; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); }
+  .tag.highlight { background: var(--blue-lt); border-color: rgba(0,91,187,0.25); color: var(--blue); font-weight: 500; }
+
+  .bars { display: flex; flex-direction: column; gap: 7px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; }
+  .bar-label { font-size: 11px; color: var(--muted); width: 140px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-val { font-size: 11px; color: var(--muted); width: 30px; text-align: right; flex-shrink: 0; }
+  .bar-financial   { background: linear-gradient(90deg, #005bbb, #4493f8); }
+  .bar-market      { background: linear-gradient(90deg, #1a7f37, #2da44e); }
+  .bar-validation  { background: linear-gradient(90deg, #6639ba, #8250df); }
+  .bar-team        { background: linear-gradient(90deg, #0a7480, #1b8f9a); }
+  .bar-risk        { background: linear-gradient(90deg, #cf222e, #e5534b); }
+
+  .entry-box { background: var(--bg3); border-radius: 8px; padding: 14px; border-left: 3px solid var(--blue); }
+  .entry-row { display: flex; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .entry-row:last-child { margin-bottom: 0; }
+  .entry-key { color: var(--muted); min-width: 140px; flex-shrink: 0; }
+  .entry-val { color: var(--text); font-weight: 500; }
+
+  .verdict { background: rgba(0,91,187,0.05); border: 1px solid rgba(0,91,187,0.15); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--text); line-height: 1.6; }
+
+  .programs-table { width: 100%; border-collapse: collapse; }
+  .programs-table th { background: var(--bg3); padding: 10px 14px; text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+  .programs-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+  .programs-table tr:last-child td { border-bottom: none; }
+
+
+
+  .footer { background: #003d82; padding: 24px; text-align: center; color: rgba(255,255,255,0.6); font-size: 12px; }
+
+  .card.highlighted { border-color: var(--blue) !important; box-shadow: 0 0 0 2px rgba(0,91,187,0.2); }
+
+  @media (max-width: 640px) {
+    .header h1 { font-size: 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .scoring-grid { grid-template-columns: 1fr 1fr; }
+    .stat-value { font-size: 20px; }
+    .header-stats { gap: 16px; }
+    .header-stat-val { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">Інвестиційний звіт · Квітень 2026</div>
+  <h1>Інвестиційні можливості в Україні<br>Виробничий та промисловий сектор</h1>
+  <h2>Скорингова система для інвесторів у приватний та венчурний капітал · Дані 2025–2026</h2>
+  <div class="header-stats">
+    <div><span class="header-stat-val">11</span><span class="header-stat-lbl">Можливостей</span></div>
+    <div><span class="header-stat-val">6</span><span class="header-stat-lbl">Секторів</span></div>
+    <div><span class="header-stat-val">$50 млн</span><span class="header-stat-lbl">Найбільший раунд 2026 (UForce)</span></div>
+    <div><span class="header-stat-val">$250 млн</span><span class="header-stat-lbl">Ціль фонду Rebuild Ukraine</span></div>
+    <div><span class="header-stat-val">4</span><span class="header-stat-lbl">Компанії з підтримкою МФУ (IFC/EBRD)</span></div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-value">UAH 669 млрд</span><span class="stat-label">Загальний обсяг інвестицій в Україні 2025</span></div>
+  <div class="stat-item"><span class="stat-value">$6.8 млрд</span><span class="stat-label">Ринок оборонних технологій України (2025),<br>з них дрони 93% ($6.3 млрд)</span></div>
+  <div class="stat-item"><span class="stat-value">14–25%</span><span class="stat-label">Цільова внутрішня норма прибутковості у твердій валюті (USD/EUR) при управлінні ризиками</span></div>
+  <div class="stat-item"><span class="stat-value">€18 млрд</span><span class="stat-label">Залучено через Інвестиційну рамку ЄС для України</span></div>
+  <div class="stat-item"><span class="stat-value">$524 млрд</span><span class="stat-label">Потреба у відновленні протягом 10 років</span></div>
+</div>
+
+<div class="container">
+
+<!-- METHODOLOGY -->
+<div class="section">
+  <div class="section-title"><span class="icon">📊</span> Методологія скорингу</div>
+  <div class="section-desc">Кожна можливість оцінюється за 5 вимірами з максимальним балом 100. Воєнні ризики враховуються як поправочний коефіцієнт зі зниженням балу, а не як підстава для виключення можливості з розгляду.</div>
+  <div class="scoring-grid">
+    <div class="scoring-card">
+      <div class="dim-name">✅ Ринкове підтвердження та операційна динаміка</div>
+      <div class="dim-pts">35 балів</div>
+      <div class="dim-metrics">Інституційні інвестори / держпідтримка (МФУ, URIF, НАТО) (13) · Підтверджені контракти та замовлення (12) · Операційні докази (місії, клієнти, обсяг виробництва) (10)</div>
+    </div>
+    <div class="scoring-card">
+      <div class="dim-name">🌍 Ринковий потенціал</div>
+      <div class="dim-pts">25 балів</div>
+      <div class="dim-metrics">Загальний обсяг ринку + темп зростання (10) · Доступ до ринків НАТО/ЄС (8) · Права на інтелектуальну власність / конкурентна стійкість (7)</div>
+    </div>
+    <div class="scoring-card">
+      <div class="dim-name">💰 Фінансові показники (де доступні)</div>
+      <div class="dim-pts">20 балів</div>
+      <div class="dim-metrics">Виручка та темп зростання (8) · Маржинальність / структура капіталу (7) · Термін окупності / ефективність капіталу (5)</div>
+    </div>
+    <div class="scoring-card">
+      <div class="dim-name">👥 Команда та виконання</div>
+      <div class="dim-pts">10 балів</div>
+      <div class="dim-metrics">Глибина команди · Галузева експертиза · Підтверджений досвід реалізації проєктів</div>
+    </div>
+    <div class="scoring-card">
+      <div class="dim-name">⚠️ Коригування на ризик</div>
+      <div class="dim-pts">−10 балів</div>
+      <div class="dim-metrics">Географічний ризик (−4) · Валютний / регуляторний (−3) · Ланцюг постачання (−3)</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="tier-table">
+      <thead><tr><th>Рівень</th><th>Бали</th><th>Сигнал</th><th>Опис</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tier-badge tier-A">A — Топ-вибір</span></td><td>85–100</td><td>🟢 Пріоритетно купувати</td><td>Видатні показники по всіх вимірах; рекомендується пріоритетний розгляд</td></tr>
+        <tr><td><span class="tier-badge tier-B">B — Перспективна</span></td><td>70–84</td><td>🔵 Купувати</td><td>Добре співвідношення ризик/прибуток; потрібна належна перевірка</td></tr>
+        <tr><td><span class="tier-badge tier-C">C — Спостерігати</span></td><td>55–69</td><td>🟡 Спостерігати</td><td>Цікавий потенціал, але недостатня зрілість або обмежені дані</td></tr>
+        <tr><td><span class="tier-badge tier-D">D — Висока ризиковість</span></td><td>&lt;55</td><td>🔴 Спекулятивна</td><td>Спекулятивна ставка; тільки для ризик-толерантних інвесторів</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TOP-10 SECTION -->
+
+<!-- SUMMARY TABLE -->
+<div class="section">
+  <div class="section-title"><span class="icon">📋</span> Зведений рейтинг всіх можливостей</div>
+  <div class="table-wrap">
+    <table class="summary-table" id="summaryTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Ранг <span class="sort-arrow">↕</span></th>
+          <th onclick="sortTable(1)">Компанія <span class="sort-arrow">↕</span></th>
+          <th onclick="sortTable(2)">Сектор <span class="sort-arrow">↕</span></th>
+          <th onclick="sortTable(3)">Бал <span class="sort-arrow">↕</span></th>
+          <th onclick="sortTable(4)">Рівень <span class="sort-arrow">↕</span></th>
+          <th onclick="sortTable(5)">Стадія <span class="sort-arrow">↕</span></th>
+          <th>Воєнний ризик</th>
+          <th>Механізм входу</th>
+        </tr>
+      </thead>
+      <tbody id="summaryBody"><tr>
+<td style="color:var(--muted);font-weight:600">1</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('rebuildfund')" style="font-weight:600;color:var(--accent);cursor:pointer">Rebuild Ukraine Fund</a></td>
+<td><span class="sector-tag s-fund">🏦 Інвестиційний фонд</span></td>
+<td><span class="score-num score-A">87</span></td>
+<td><span class="tier-badge tier-A">A</span></td>
+<td style="color:var(--muted);font-size:12px">Активний фонд прямих інвестицій</td>
+<td><span class="risk-badge risk-low">🟢 Низький</span></td>
+<td style="font-size:12px;color:var(--muted)">Участь як обмежений партнер фонду</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">2</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('uforce')" style="font-weight:600;color:var(--accent);cursor:pointer">UForce (Magura)</a></td>
+<td><span class="sector-tag s-defense">🎯 Оборона / Морські дрони</span></td>
+<td><span class="score-num score-A">86</span></td>
+<td><span class="tier-badge tier-A">A</span></td>
+<td style="color:var(--muted);font-size:12px">Пізній венчур / Зростання</td>
+<td><span class="risk-badge risk-medium">🟡 Середній</span></td>
+<td style="font-size:12px;color:var(--muted)">Прямий акціонерний капітал (приватна компанія)</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">3</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('okko')" style="font-weight:600;color:var(--accent);cursor:pointer">OKKO Group Wind</a></td>
+<td><span class="sector-tag s-energy">⚡ Відновлювана енергетика</span></td>
+<td><span class="score-num score-A">85</span></td>
+<td><span class="tier-badge tier-A">A</span></td>
+<td style="color:var(--muted);font-size:12px">Проєктне фінансування (будівництво)</td>
+<td><span class="risk-badge risk-low">🟢 Низький</span></td>
+<td style="font-size:12px;color:var(--muted)">Проєктне фінансування / спільне кредитування поряд з ЄБРР/МФК</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">4</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('astarta')" style="font-weight:600;color:var(--accent);cursor:pointer">Astarta</a></td>
+<td><span class="sector-tag s-agri">🌾 Агро / Харчова промисловість</span></td>
+<td><span class="score-num score-A">85</span></td>
+<td><span class="tier-badge tier-A">A</span></td>
+<td style="color:var(--muted);font-size:12px">Зріла публічна компанія</td>
+<td><span class="risk-badge risk-low">🟢 Низький</span></td>
+<td style="font-size:12px;color:var(--muted)">Купівля акцій на Варшавській фондовій біржі (WSE, тикер AST) або спільне інвестування поряд з МФК</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">5</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('sine')" style="font-weight:600;color:var(--accent);cursor:pointer">Sine Engineering</a></td>
+<td><span class="sector-tag s-tech">⚙️ Промислові технології / Зв'язок для БПЛА</span></td>
+<td><span class="score-num score-B">79</span></td>
+<td><span class="tier-badge tier-B">B</span></td>
+<td style="color:var(--muted);font-size:12px">Рання зрілість</td>
+<td><span class="risk-badge risk-medium">🟡 Середній</span></td>
+<td style="font-size:12px;color:var(--muted)">Спільне інвестування з URIF або пряма участь</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">6</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('ajax')" style="font-weight:600;color:var(--accent);cursor:pointer">Ajax Systems</a></td>
+<td><span class="sector-tag s-tech">⚙️ Промислові технології / IoT-безпека</span></td>
+<td><span class="score-num score-B">78</span></td>
+<td><span class="tier-badge tier-B">B</span></td>
+<td style="color:var(--muted);font-size:12px">Передпублічна стадія / Пізнє зростання</td>
+<td><span class="risk-badge risk-low">🟢 Низький</span></td>
+<td style="font-size:12px;color:var(--muted)">Венчурний капітал / передпублічний раунд (приватна компанія)</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">7</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('cherry')" style="font-weight:600;color:var(--accent);cursor:pointer">General Cherry</a></td>
+<td><span class="sector-tag s-defense">🎯 Оборона / БПЛА-перехоплювачі</span></td>
+<td><span class="score-num score-B">76</span></td>
+<td><span class="tier-badge tier-B">B</span></td>
+<td style="color:var(--muted);font-size:12px">Швидке зростання</td>
+<td><span class="risk-badge risk-high">🔴 Високий</span></td>
+<td style="font-size:12px;color:var(--muted)">Прямий акціонерний капітал</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">8</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('esper')" style="font-weight:600;color:var(--accent);cursor:pointer">Esper Bionics</a></td>
+<td><span class="sector-tag s-pharma">💊 Медичні технології / Протезування</span></td>
+<td><span class="score-num score-B">74</span></td>
+<td><span class="tier-badge tier-B">B</span></td>
+<td style="color:var(--muted);font-size:12px">Серія A / Масштабування</td>
+<td><span class="risk-badge risk-low">🟢 Низький</span></td>
+<td style="font-size:12px;color:var(--muted)">Пряма акціонерна участь; підтримка ЄІС (Євроради з інновацій)</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">9</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('norda')" style="font-weight:600;color:var(--accent);cursor:pointer">NORDA Dynamics</a></td>
+<td><span class="sector-tag s-defense">🎯 Оборона / Автономні системи</span></td>
+<td><span class="score-num score-B">72</span></td>
+<td><span class="tier-badge tier-B">B</span></td>
+<td style="color:var(--muted);font-size:12px">Рання стадія</td>
+<td><span class="risk-badge risk-high">🔴 Високий</span></td>
+<td style="font-size:12px;color:var(--muted)">Прямий акціонерний капітал</td>
+</tr>
+<tr>
+<td style="color:var(--muted);font-weight:600">10</td>
+<td><a href="javascript:void(0)" onclick="navigateTo('agrieye')" style="font-weight:600;color:var(--accent);cursor:pointer">AgriEye</a></td>
+<td><span class="sector-tag s-agri">🌾 Агро / Точне землеробство</span></td>
+<td><span class="score-num score-C">58</span></td>
+<td><span class="tier-badge tier-C">C</span></td>
+<td style="color:var(--muted);font-size:12px">Рання стадія зростання</td>
+<td><span class="risk-badge risk-medium">🟡 Середній</span></td>
+<td style="font-size:12px;color:var(--muted)">Пряма акціонерна участь (посівний / раунд Серії A)</td>
+</tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- COMPANY CARDS BY SECTOR -->
+<div class="section">
+  <div class="section-title"><span class="icon">🏢</span> Детальні картки компаній</div>
+  <div class="section-desc">Усі 10 інвестиційних можливостей згруповані за секторами. Усі дані перевірені та оновлені у квітні 2026.</div>
+  <div id="sectorContent">
+<!-- DEFENSE -->
+<div style="margin-bottom:40px">
+  <div class="sector-header" style="cursor:pointer;user-select:none" onclick="toggleSector('sg-defense', this)">
+    <h3>🎯 Оборона / БПЛА / Подвійне призначення</h3>
+    <span class="sector-count">3 можливості</span>
+    <span style="margin-left:auto;color:var(--muted);font-size:18px" id="arrow-defense">▾</span>
+  </div>
+  <div id="sg-defense"><div class="cards-grid">
+<!-- uforce -->
+<div class="card" id="uforce">
+  <div class="card-header">
+    <div>
+      <div class="card-title">UForce (Magura)</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-defense">🎯 Оборона / Морські дрони</span>&nbsp;<span style="color:var(--muted);font-size:11px">Пізній венчур / Зростання</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#1a7f37">86</div>
+      <div class="card-tier-label" style="color:#1a7f37">Рівень A</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-A" style="font-size:10px">Пріоритет</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Перший оборонний єдиноріг України. Морські ударні безпілотники Magura знищили понад 12 кораблів Чорноморського флоту РФ і вперше в історії збили пілотовані гелікоптери та літаки. $50 млн Серії A (березень 2026) при оцінці понад $1 млрд. Об'єднує 9 оборонних компаній.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Серія A: $50 млн (березень 2026)</span><span class="tag highlight">Інвестори: Shield Capital, Lakestar, Ballistic Ventures</span><span class="tag highlight">Зростання замовлень: +450% у 2025 (на сотні $млн)</span><span class="tag highlight">Місій виконано: понад 150 000</span><span class="tag highlight">9 об'єднаних оборонних компаній, 1000+ інженерів</span><span class="tag highlight">Виробництво: 15 локацій у 6 країнах ЄС</span><span class="tag highlight">Переговори про експорт на Близький Схід</span><span class="tag highlight">Партнерство з Red Cat (США) для збирання/продажу</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:95%"></div></div><div class="bar-val">95%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:90%"></div></div><div class="bar-val">90%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:72%"></div></div><div class="bar-val">72%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:92%"></div></div><div class="bar-val">92%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:80%"></div></div><div class="bar-val">🟡</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Прямий акціонерний капітал (приватна компанія)</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$500 тис. – $5 млн (акредитовані інвестори)</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Кіпрська спеціальна цільова компанія → частка в UForce</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">Страхування MIGA / воєнне страхування</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Найбільш підтверджена бойовими діями оборонна платформа України з верифікованою ринковою оцінкою від провідних венчурних фондів. Стратегічний партнер для виходу на ринки НАТО та союзників. Очікується виведення на публічний ринок у горизонті 12–24 місяців.</div></div>
+  </div>
+</div>
+<!-- norda -->
+<div class="card" id="norda">
+  <div class="card-header">
+    <div>
+      <div class="card-title">NORDA Dynamics</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-defense">🎯 Оборона / Автономні системи</span>&nbsp;<span style="color:var(--muted);font-size:11px">Рання стадія</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#005bbb">72</div>
+      <div class="card-tier-label" style="color:#005bbb">Рівень B</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-B" style="font-size:10px">Купувати</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Українська компанія раннього етапу, що розробляє системи автономного керування БПЛА для роботи без GPS та в умовах радіоелектронного придушення. Продукти пройшли бойове випробування — 50 000+ розгорнутих модулів. Заснована у 2024, вже залучила міжнародних інвесторів зі Швеції та США.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Залучено: $1 млн (вересень 2025)</span><span class="tag highlight">Інвестори: Varangians (Швеція), Angel One, MITS Capital, Unpopular VC</span><span class="tag highlight">Поставлено: понад 50 000 автономних модулів на передову</span><span class="tag highlight">Ринок автономної навігації: $8 млрд до 2028</span><span class="tag highlight">Потенціал подвійного призначення: цивільний + оборонний ринок</span><span class="tag highlight">Продукти: Underdog (автономія) + StableLink (стабілізація)</span><span class="tag highlight">Команда: ~40 осіб, заснована у 2024</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:80%"></div></div><div class="bar-val">80%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:88%"></div></div><div class="bar-val">88%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:42%"></div></div><div class="bar-val">42%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:78%"></div></div><div class="bar-val">78%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:70%"></div></div><div class="bar-val">🔴</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Прямий акціонерний капітал</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$100–500 тис. (посівна стадія)</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Кіпрська спеціальна цільова компанія або пряма участь</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">Воєнне страхування</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Технологія з унікальним стратегічним значенням у сучасній електронній війні. Рання стадія означає вищий ризик, але й вищий потенціал повернення. Рекомендується для ризик-толерантних посівних інвесторів зі стратегічним оборонним фокусом.</div></div>
+  </div>
+</div>
+<!-- cherry -->
+<div class="card" id="cherry">
+  <div class="card-header">
+    <div>
+      <div class="card-title">General Cherry</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-defense">🎯 Оборона / БПЛА-перехоплювачі</span>&nbsp;<span style="color:var(--muted);font-size:11px">Швидке зростання</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#005bbb">76</div>
+      <div class="card-tier-label" style="color:#005bbb">Рівень B</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-B" style="font-size:10px">Купувати</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Український розробник та серійний виробник дронів-перехоплювачів, що здобув визнання на ринках союзників. Відібраний до американської оборонної програми Пентагону, уклав угоди про локалізацію виробництва у США та ЄС. Орієнтований на масштабування поза межами України через партнерства з оборонними підрядниками.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Виручка 2024: ₴657 млн (~$15 млн, ~⅓ — держзамовлення)</span><span class="tag highlight">Виробнича потужність: ~100 000 дронів/місяць</span><span class="tag highlight">Програма Пентагону 'Домінування дронів': $1.1 млрд (відібрано)</span><span class="tag highlight">Угода з Wilcox Industries (США) — виробництво в Нью-Гемпширі</span><span class="tag highlight">Ринок протидронових систем: $10 млрд до 2028</span><span class="tag highlight">Спільне виробництво ЄС: меморандум з хорватською Orqa (квітень 2026)</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:90%"></div></div><div class="bar-val">90%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:83%"></div></div><div class="bar-val">83%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:58%"></div></div><div class="bar-val">58%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:74%"></div></div><div class="bar-val">74%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:80%"></div></div><div class="bar-val">🔴</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Прямий акціонерний капітал</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$200 тис. – $1 млн</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Кіпрська спеціальна цільова компанія</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">Воєнне страхування + захист ланцюга постачання</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Відбір до програми Пентагону та угоди про виробництво у США і ЄС підтверджують визнання продукту на ринках союзників. Потужність 100 000 дронів/місяць — вражаюча операційна спроможність. Обмеженість публічних даних за 2025 потребує глибшої перевірки.</div></div>
+  </div>
+</div>
+  </div></div>
+</div>
+<!-- TECH -->
+<div style="margin-bottom:40px">
+  <div class="sector-header" style="cursor:pointer;user-select:none" onclick="toggleSector('sg-tech', this)">
+    <h3>⚙️ Промислові технології</h3>
+    <span class="sector-count">2 можливості</span>
+    <span style="margin-left:auto;color:var(--muted);font-size:18px" id="arrow-tech">▾</span>
+  </div>
+  <div id="sg-tech"><div class="cards-grid">
+<!-- ajax -->
+<div class="card" id="ajax">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Ajax Systems</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-tech">⚙️ Промислові технології / IoT-безпека</span>&nbsp;<span style="color:var(--muted);font-size:11px">Передпублічна стадія / Пізнє зростання</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#005bbb">78</div>
+      <div class="card-tier-label" style="color:#005bbb">Рівень B</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-B" style="font-size:10px">Купувати</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Українська технологічна компанія, що стала провідним європейським виробником розумних охоронних систем. Бізнес-модель поєднує продаж апаратного забезпечення зі щомісячною підпискою на програмне забезпечення. Розширює виробництво в Азії та розробляє власний ШІ-модуль для відеоспостереження. Готується до виходу на публічний ринок.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Виручка: ~$200–300 млн (оцінка 2025, зростання ~30%+ р/р)</span><span class="tag highlight">Щорічна рекурентна виручка (підписка): ~30–40% від загальної</span><span class="tag highlight">Маржа EBITDA: ~20–25% (оцінка)</span><span class="tag highlight">Користувачі: 4.5 млн (+29% р/р)</span><span class="tag highlight">Профільні встановлювачі: 330 000 (+65% р/р)</span><span class="tag highlight">Ринки: 130+ країн (активне розширення в ЄС)</span><span class="tag highlight">Новий завод: Ханой, В'єтнам (8 300 м², 1 000+ робочих місць)</span><span class="tag highlight">ШІ-модуль 'Нейрон': ціль $100 млн продажів камер</span><span class="tag highlight">Передпублічна стадія — вихід на біржу орієнтовно 2026–2027</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:84%"></div></div><div class="bar-val">84%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:85%"></div></div><div class="bar-val">85%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:72%"></div></div><div class="bar-val">72%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:90%"></div></div><div class="bar-val">90%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:40%"></div></div><div class="bar-val">🟢</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Венчурний капітал / передпублічний раунд (приватна компанія)</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$50 000+ (акредитовані інвестори)</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Через фонди AVentures або SMRK, або прямий передпублічний раунд</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">Передпублічна стадія → ліквідність через виведення на біржу за 1–2 роки</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Найбільш глобально масштабований продуктовий виробник серед українських технологічних компаній. 130+ країн підтверджують відповідність продукту ринку. Компонент підписки забезпечує стабільний потік доходів. Передпублічна стадія — оптимальний момент входу.</div></div>
+  </div>
+</div>
+<!-- sine -->
+<div class="card" id="sine">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Sine Engineering</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-tech">⚙️ Промислові технології / Зв'язок для БПЛА</span>&nbsp;<span style="color:var(--muted);font-size:11px">Рання зрілість</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#005bbb">79</div>
+      <div class="card-tier-label" style="color:#005bbb">Рівень B</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-B" style="font-size:10px">Купувати</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Розробник комунікаційних та навігаційних рішень для безпілотних систем. Продукти подвійного призначення дозволяють працювати як з оборонними замовниками, так і з цивільними виробниками БПЛА.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Перша інвестиція фонду URIF (DFC США + Уряд України, $150 млн фонд, березень 2026)</span><span class="tag highlight">Клієнти: 150+ виробників БПЛА (зросло з 70 у травні 2025)</span><span class="tag highlight">Команда: 450+ осіб (зростання з 200 на початку 2025)</span><span class="tag highlight">Подвійне призначення: цивільний + оборонний ринок</span><span class="tag highlight">Ринок зв'язку для БПЛА: $5+ млрд до 2027</span><span class="tag highlight">Системи: радіозв'язок + навігація для БПЛА</span><span class="tag highlight">Платформа рою 'Пасіка': у розробці</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:92%"></div></div><div class="bar-val">92%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:83%"></div></div><div class="bar-val">83%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:50%"></div></div><div class="bar-val">50%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:78%"></div></div><div class="bar-val">78%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:80%"></div></div><div class="bar-val">🟡</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Спільне інвестування з URIF або пряма участь</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$250 тис. – $2 млн</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Нідерландська холдингова компанія або Delaware LLC → Кіпр → Україна</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">Підтримка URIF/DFC знижує політичний ризик</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Відбір URIF (U.S.-Ukraine Reconstruction Investment Fund) — найсильніший можливий державний сигнал підтримки. Подвійне призначення забезпечує диверсифікацію ринку. Рекомендується як стратегічна інвестиція з сильним профілем зниження ризиків.</div></div>
+  </div>
+</div>
+  </div></div>
+</div>
+<!-- AGRI -->
+<div style="margin-bottom:40px">
+  <div class="sector-header" style="cursor:pointer;user-select:none" onclick="toggleSector('sg-agri', this)">
+    <h3>🌾 Агро / Харчова промисловість</h3>
+    <span class="sector-count">2 можливості</span>
+    <span style="margin-left:auto;color:var(--muted);font-size:18px" id="arrow-agri">▾</span>
+  </div>
+  <div id="sg-agri"><div class="cards-grid">
+<!-- astarta -->
+<div class="card" id="astarta">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Astarta</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-agri">🌾 Агро / Харчова промисловість</span>&nbsp;<span style="color:var(--muted);font-size:11px">Зріла публічна компанія</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#1a7f37">85</div>
+      <div class="card-tier-label" style="color:#1a7f37">Рівень A</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-A" style="font-size:10px">Пріоритет</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Диверсифікований агропромисловий холдинг: цукровиробництво (найбільший виробник цукру в Україні), соєва переробка, рослинництво (250 000 га), біогаз. Акції торгуються на Варшавській фондовій біржі (тикер AST). Виручка за 9М 2025: €343 млн, 63% — експорт. Флагманський проєкт 2026: перший в Україні завод соєвого протеїнового концентрату (Глобине) за підтримки МФК/ЄС — пакет $80 млн, 100 000 т/рік.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Лістинг: Варшавська фондова біржа (WSE, тикер AST)</span><span class="tag highlight">Сегменти: цукор · соя · рослинництво · біогаз</span><span class="tag highlight">Земельний банк: ~250 000 га</span><span class="tag highlight">Виручка 9М 2025: €343 млн (63% — експорт)</span><span class="tag highlight">МФК $40 млн (загальний пакет $80 млн від МФК + ЄС + Нідерланди)</span><span class="tag highlight">Завод соєвого концентрату: Глобине, 100 000 т/рік, запуск 2026</span><span class="tag highlight">Валютний вплив після запуску: $680 млн/рік</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:88%"></div></div><div class="bar-val">88%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:88%"></div></div><div class="bar-val">88%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:85%"></div></div><div class="bar-val">85%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:88%"></div></div><div class="bar-val">88%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:50%"></div></div><div class="bar-val">🟢</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Купівля акцій на Варшавській фондовій біржі (WSE, тикер AST) або спільне інвестування поряд з МФК</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">Від €1 000 (роздрібний інвестор через брокера WSE); від $1 млн для прямої участі</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Нідерландська холдингова компанія → частка в Astarta</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">МФК поглинає перші збитки + страхування MIGA</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Єдиний диверсифікований агрохолдинг серед публічних українських компаній — цукор, соя, рослинництво та біогаз в одній структурі. WSE-лістинг забезпечує ліквідність. Завод соєвого концентрату 2026 з пакетом МФК/ЄС — каталізатор переоцінки. Консервативний профіль ризику.</div></div>
+  </div>
+</div>
+<!-- agrieye -->
+<div class="card" id="agrieye">
+  <div class="card-header">
+    <div>
+      <div class="card-title">AgriEye</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-agri">🌾 Агро / Точне землеробство</span>&nbsp;<span style="color:var(--muted);font-size:11px">Рання стадія зростання</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#9a6700">58</div>
+      <div class="card-tier-label" style="color:#9a6700">Рівень C</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-C" style="font-size:10px">Спостерігати</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Агротехнологічний стартап раннього етапу, що допомагає фермерам приймати рішення на основі даних. Поєднує супутниковий аналіз, дронові знімання та штучний інтелект для підвищення врожайності. Орієнтований на масштабування з України на ринок ЄС.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Загальне залучено: ~$250 тис. (посівна стадія)</span><span class="tag highlight">Інвестори: Beamline Accelerator, Cleantech Estonia</span><span class="tag highlight">Оцінка при останньому раунді: $1 млн (після залучення)</span><span class="tag highlight">Ринок точного землеробства: зростання 9.9%/рік</span><span class="tag highlight">Ринок агротехнологій в Україні: $150 млн+ до 2027</span><span class="tag highlight">Засновано: 2016 (Київ)</span><span class="tag highlight">Технологія: супутник + дрон + штучний інтелект-аналітика</span><span class="tag highlight">Ринки: Україна + Польща + розширення в ЄС</span><span class="tag highlight">Продукт: моніторинг посівів, аналіз ґрунту, прогноз врожаю</span><span class="tag highlight">Клієнти: агрохолдинги та фермерські кооперативи</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:55%"></div></div><div class="bar-val">55%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:74%"></div></div><div class="bar-val">74%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:35%"></div></div><div class="bar-val">35%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:70%"></div></div><div class="bar-val">70%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:60%"></div></div><div class="bar-val">🟡</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Пряма акціонерна участь (посівний / раунд Серії A)</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$100–500 тис.</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Операційна компанія в Україні + потенційна холдингова компанія ЄС</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">Реальний продукт з підтвердженими клієнтами знижує технологічний ризик</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Один з небагатьох українських агротехнологічних стартапів з верифікованим продуктом і реальними клієнтами серед агрохолдингів. Ринок ЄС як цільовий вектор зростання. Підходить для посівних інвесторів ранньої стадії з фокусом на продовольчу безпеку.</div></div>
+  </div>
+</div>
+  </div></div>
+</div>
+<!-- FUND -->
+<div style="margin-bottom:40px">
+  <div class="sector-header" style="cursor:pointer;user-select:none" onclick="toggleSector('sg-fund', this)">
+    <h3>🏦 Інвестиційні фонди</h3>
+    <span class="sector-count">1 можливість</span>
+    <span style="margin-left:auto;color:var(--muted);font-size:18px" id="arrow-fund">▾</span>
+  </div>
+  <div id="sg-fund"><div class="cards-grid">
+<!-- rebuildfund -->
+<div class="card" id="rebuildfund">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Rebuild Ukraine Fund</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-fund">🏦 Інвестиційний фонд</span>&nbsp;<span style="color:var(--muted);font-size:11px">Активний фонд прямих інвестицій</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#1a7f37">87</div>
+      <div class="card-tier-label" style="color:#1a7f37">Рівень A</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-A" style="font-size:10px">Пріоритет</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Фонд прямих інвестицій від Dragon Capital — найбільшого українського управителя активами. Орієнтований на компанії середнього розміру, що виграють від відновлення та євроінтеграції. Якірні інвестори МФК та ЄБРР забезпечують інституційну довіру та захист від першого збитку.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Активи під управлінням: $102.5 млн → ціль $250 млн</span><span class="tag highlight">Цільова внутрішня норма прибутковості: 18–25%</span><span class="tag highlight">МФК $25 млн + ЄБРР $25 млн + Norfund $15 млн</span><span class="tag highlight">Власні кошти Dragon Capital: $20 млн</span><span class="tag highlight">Горизонт виплат: 2–3 роки до перших розподілів</span><span class="tag highlight">Фокус: споживчі товари, охорона здоров'я, агро, будматеріали</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:92%"></div></div><div class="bar-val">92%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:90%"></div></div><div class="bar-val">90%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:82%"></div></div><div class="bar-val">82%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:90%"></div></div><div class="bar-val">90%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:40%"></div></div><div class="bar-val">🟢</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Участь як обмежений партнер фонду</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$5 млн+ (інституційний); від $1 млн за домовленістю</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Частка обмеженого партнера (Люксембург / Кіпр)</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">МФК/ЄБРР поглинають перші збитки — захист для інших інвесторів</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Найкраща точка входу для інвесторів, які хочуть широку експозицію на Україну без вибору окремих компаній. Якірні інвестори з МФУ забезпечують найсильнішу структуру зниження ризиків. Ідеально для сімейних офісів та інституційних інвесторів.</div></div>
+  </div>
+</div>
+  </div></div>
+</div>
+<!-- ENERGY -->
+<div style="margin-bottom:40px">
+  <div class="sector-header" style="cursor:pointer;user-select:none" onclick="toggleSector('sg-energy', this)">
+    <h3>⚡ Відновлювана енергетика</h3>
+    <span class="sector-count">1 можливість</span>
+    <span style="margin-left:auto;color:var(--muted);font-size:18px" id="arrow-energy">▾</span>
+  </div>
+  <div id="sg-energy"><div class="cards-grid">
+<!-- okko -->
+<div class="card" id="okko">
+  <div class="card-header">
+    <div>
+      <div class="card-title">OKKO Group Wind</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-energy">⚡ Відновлювана енергетика</span>&nbsp;<span style="color:var(--muted);font-size:11px">Проєктне фінансування (будівництво)</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#1a7f37">85</div>
+      <div class="card-tier-label" style="color:#1a7f37">Рівень A</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-A" style="font-size:10px">Пріоритет</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Підрозділ відновлюваної енергетики паливного ритейлера OKKO — перший приватний вітроенергетичний проєкт в Україні, розпочатий з нуля після 2022 року. Реалізується за підтримки трьох міжнародних фінансових установ, що свідчить про найвищий рівень інституційної довіри до проєкту.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Фінансування: €157 млн (ЄБРР €60M + МФК €60M + ЧСБР €37M)</span><span class="tag highlight">Потужність поточна: 147 МВт → ~$20–25 млн/рік виручки (оцінка)</span><span class="tag highlight">Нове придбання: 272 МВт (Тернопільська обл., 2025)</span><span class="tag highlight">Запуск 1-ї черги: кінець 2025</span><span class="tag highlight">Мета до 2030: ~1 ГВт (600 МВт — вітрові)</span><span class="tag highlight">Перший приватний вітропарк з нуля після 2022</span><span class="tag highlight">Скорочення CO₂: 245 000 т/рік</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:88%"></div></div><div class="bar-val">88%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:88%"></div></div><div class="bar-val">88%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:75%"></div></div><div class="bar-val">75%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:85%"></div></div><div class="bar-val">85%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:50%"></div></div><div class="bar-val">🟢</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Проєктне фінансування / спільне кредитування поряд з ЄБРР/МФК</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">€5 млн+ (проєктний формат)</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Спеціальна цільова компанія проєктного фінансування (Нідерланди або Кіпр)</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">ЄБРР/МФК першочергове фінансування; гарантії Інвестиційної рамки ЄС</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Найсильніша підтримка МФУ серед усіх енергетичних проєктів. Вхід за справедливою оцінкою у фазі будівництва. Відновлювана енергетика є пріоритетом ЄС для відновлення — забезпечує регуляторний захист. Розширення до 1 ГВт підсилює довгострокові перспективи.</div></div>
+  </div>
+</div>
+  </div></div>
+</div>
+<!-- PHARMA -->
+<div style="margin-bottom:40px">
+  <div class="sector-header" style="cursor:pointer;user-select:none" onclick="toggleSector('sg-pharma', this)">
+    <h3>💊 Медичні технології</h3>
+    <span class="sector-count">1 можливість</span>
+    <span style="margin-left:auto;color:var(--muted);font-size:18px" id="arrow-pharma">▾</span>
+  </div>
+  <div id="sg-pharma"><div class="cards-grid">
+<!-- esper -->
+<div class="card" id="esper">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Esper Bionics</div>
+      <div class="card-subtitle" style="margin-top:4px"><span class="sector-tag s-pharma">💊 Медичні технології / Протезування</span>&nbsp;<span style="color:var(--muted);font-size:11px">Серія A / Масштабування</span></div>
+    </div>
+    <div class="card-score-box">
+      <div class="card-score-big" style="color:#005bbb">74</div>
+      <div class="card-tier-label" style="color:#005bbb">Рівень B</div>
+      <div style="margin-top:4px"><span class="tier-badge tier-B" style="font-size:10px">Купувати</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-section"><div class="card-section-title">Опис</div><div class="card-desc">Українська компанія, що розробляє протези нового покоління з керуванням штучним інтелектом та інтерфейсом 'мозок–комп'ютер'. Продукт отримав регуляторне схвалення у США та Канаді, що відкриває доступ до глобального ринку. Попит підкріплений гострою гуманітарною потребою — десятки тисяч ветеранів потребують протезування.</div></div>
+    <div class="card-section"><div class="card-section-title">Ключові показники</div><div class="tags-row"><span class="tag highlight">Залучено: $5 млн (YZR Capital, ЄБРР $1.25 млн, Horizon Capital u.ventures)</span><span class="tag highlight">Разом залучено: ~$7 млн (усі раунди)</span><span class="tag highlight">Ринок протезів: $2.1 млрд до 2028 (зростання 6%/рік)</span><span class="tag highlight">Ціна Esper Hand: ~$10–15 тис. (пристрій)</span><span class="tag highlight">40 000+ ампутованих ветеранів в Україні</span><span class="tag highlight">Схвалення FDA + PDAC (США, 2025)</span><span class="tag highlight">Esper Hand 2: водостійкий ШІ-протез (травень 2025)</span><span class="tag highlight">Технологія: машинне навчання + інтерфейс 'мозок–комп'ютер'</span><span class="tag highlight">Ринки: ЄС + США + глобальний (попит від конфліктів)</span></div></div>
+    <div class="card-section"><div class="card-section-title">Скоринг за вимірами</div><div class="bars">
+      <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:82%"></div></div><div class="bar-val">82%</div></div>
+      <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:84%"></div></div><div class="bar-val">84%</div></div>
+      <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:60%"></div></div><div class="bar-val">60%</div></div>
+      <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:80%"></div></div><div class="bar-val">80%</div></div>
+      <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:60%"></div></div><div class="bar-val">🟢</div></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">🚪 Стратегія входу</div><div class="entry-box">
+      <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">Пряма акціонерна участь; підтримка ЄІС (Євроради з інновацій)</span></div>
+      <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">$500 тис. – $3 млн</span></div>
+      <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Холдингова компанія ЄС → операційна компанія Esper Bionics</span></div>
+      <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">Схвалення FDA знижує регуляторний ризик на ринку США</span></div>
+    </div></div>
+    <div class="card-section"><div class="card-section-title">💡 Інвестиційний висновок</div><div class="verdict">Унікальне поєднання: гуманітарний попит (ветерани), технологічна перевага (ШІ + інтерфейс 'мозок–комп'ютер') та регуляторна валідація (FDA). Масштабування у США та ЄС підкріплене доведеним продуктом. Правильний момент для спільного інвестування Серії B.</div></div>
+  </div>
+</div>
+  </div></div>
+</div>
+</div>
+</div>
+
+<!-- INVESTMENT PROGRAMS -->
+<div class="section">
+  <div class="section-title"><span class="icon">🏦</span> Активні інвестиційні програми та фонди (2025–2026)</div>
+  <div class="section-desc">Відкриті для входу програми та фонди, які забезпечують зниження ризиків та спільне інвестування.</div>
+  <div class="table-wrap">
+    <table class="programs-table">
+      <thead><tr><th>Фонд / Програма</th><th>Розмір</th><th>Фокус</th><th>Статус входу</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rebuild Ukraine Fund (Dragon Capital)</strong></td><td>$250 млн (ціль)</td><td>Малий та середній бізнес; споживчі товари, агро, будматеріали, технології</td><td>✅ Відкритий</td></tr>
+        <tr><td><strong>Американсько-Українського інвестиційний фонд відновлення (URIF)</strong></td><td>$150 млн</td><td>Енергетика, виробництво, інформаційні технології, агро, оборона</td><td>✅ Операційний з 2026</td></tr>
+        <tr><td><strong>ЄБРР в Україні (з 2022)</strong></td><td>€7.6 млрд</td><td>Широка економіка; гарантії, кредити, акціонерний капітал</td><td>✅ Спільне інвестування</td></tr>
+        <tr><td><strong>Інвестиційна рамка ЄС для України</strong></td><td>€18 млрд залучено</td><td>Відновлення, зелена енергія, цифровізація, виробництво</td><td>✅ Гарантії відкриті</td></tr>
+        <tr><td><strong>Інноваційний фонд НАТО</strong></td><td>€1 млрд</td><td>Технології подвійного використання / оборонні технології</td><td>✅ Через портфельні компанії</td></tr>
+        <tr><td><strong>UNITE Brave НАТО</strong></td><td>€10–50 млн</td><td>Дрони, протиповітряна оборона, польові комунікації</td><td>✅ Реєстрація відкрита</td></tr>
+        <tr><td><strong>Платформа Brave1 (Держава)</strong></td><td>Гранти до €200 тис.</td><td>Стартапи оборонних технологій</td><td>✅ Постійно відкритий</td></tr>
+        <tr><td><strong>Підтримка ЄІС для України (ЄС)</strong></td><td>€20 млн</td><td>Глибокотехнологічні стартапи: штучний інтелект, роботика, кібербезпека</td><td>✅ Відкритий</td></tr>
+        <tr><td><strong>Агропродовольчий фонд (Diligent Capital)</strong></td><td>€150 млн</td><td>Борговий та акціонерний капітал для агропродовольчих компаній</td><td>✅ За підтримки ЄС, відкритий</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- WAR RISK NOTE -->
+<div class="section">
+  <div class="section-title"><span class="icon">🛡️</span> Управління воєнними ризиками</div>
+  <div class="section-desc">Доступні інструменти пом'якшення ризиків для іноземних інвесторів станом на 2026 рік.</div>
+  <div class="scoring-grid">
+    <div class="scoring-card">
+      <div class="dim-name">🏛️ Страхування MIGA / DFC</div>
+      <div class="dim-pts" style="font-size:14px;color:var(--green)">$800 млн+ покриття</div>
+      <div class="dim-metrics">Багатостороннє агентство гарантування інвестицій (MIGA) та DFC (США) пропонують страхування політичних ризиків для проєктів в Україні</div>
+    </div>
+    <div class="scoring-card">
+      <div class="dim-name">🔒 Воєнне страхування</div>
+      <div class="dim-pts" style="font-size:14px;color:var(--yellow)">2.5–4.5%/рік</div>
+      <div class="dim-metrics">Компенсація до UAH 1 млн/рік (Постанова КМУ №1541, 2026). Відшкодування премій у зонах ризику</div>
+    </div>
+    <div class="scoring-card">
+      <div class="dim-name">📍 Географія ризику</div>
+      <div class="dim-pts" style="font-size:14px;color:var(--green)">66% без інцидентів</div>
+      <div class="dim-metrics">66% території України не зазнала воєнних інцидентів після 24.02.2022. Захід (Львів, Волинь): безперервність бізнесу понад 85%</div>
+    </div>
+    <div class="scoring-card">
+      <div class="dim-name">⚡ Захист першого збитку МФУ</div>
+      <div class="dim-pts" style="font-size:14px;color:var(--accent)">Траншевий захист</div>
+      <div class="dim-metrics">ЄБРР/МФК поглинають перші збитки у структурах спільного інвестування, захищаючи приватний капітал</div>
+    </div>
+  </div>
+</div>
+
+
+</div><!-- /container -->
+
+
+<script>
+// ============================================================
+// COMPANY DATA (10 компаній, дані актуалізовано квітень 2026)
+// ============================================================
+const companies = [
+  {
+    id: "rebuildfund",
+    name: "Rebuild Ukraine Fund",
+    sector: "fund",
+    sectorLabel: "Інвестиційний фонд",
+    stage: "Активний фонд прямих інвестицій",
+    score: 87, tier: "A", riskLevel: "low", riskLabel: "Низький",
+    traction: 92, market: 90, financial: 82, team: 90, riskPenalty: 4,
+    summary: "Фонд прямих інвестицій від Dragon Capital — найбільшого українського управителя активами. Орієнтований на компанії середнього розміру, що виграють від відновлення та євроінтеграції. Якірні інвестори МФК та ЄБРР забезпечують інституційну довіру та захист від першого збитку.",
+    finMetrics: [
+      "Активи під управлінням: $102.5 млн → ціль $250 млн",
+      "Цільова внутрішня норма прибутковості: 18–25%",
+      "МФК $25 млн + ЄБРР $25 млн + Norfund $15 млн",
+      "Власні кошти Dragon Capital: $20 млн",
+      "Горизонт виплат: 2–3 роки до перших розподілів"
+    ],
+    keyMetrics: [
+
+      "МФК $25 млн + ЄБРР $25 млн + Norfund $15 млн",
+      "Фокус: споживчі товари, охорона здоров'я, агро, будматеріали",
+    ],
+    riskFlags: ["Й-крива: 2–3 роки до виплат", "Диверсифікація знижує надприбуток в окремих секторах", "Залежність від темпів відновлення"],
+    entryMechanism: "Участь як обмежений партнер фонду",
+    entryMin: "$5 млн+ (інституційний); від $1 млн за домовленістю",
+    entryStructure: "Частка обмеженого партнера (Люксембург / Кіпр)",
+    entryRisk: "МФК/ЄБРР поглинають перші збитки — захист для інших інвесторів",
+    verdict: "Найкраща точка входу для інвесторів, які хочуть широку експозицію на Україну без вибору окремих компаній. Якірні інвестори з МФУ забезпечують найсильнішу структуру зниження ризиків. Ідеально для сімейних офісів та інституційних інвесторів."
+  },
+  {
+    id: "uforce",
+    name: "UForce (Magura)",
+    sector: "defense",
+    sectorLabel: "Оборона / Морські дрони",
+    stage: "Пізній венчур / Зростання",
+    score: 86, tier: "A", riskLevel: "medium", riskLabel: "Середній",
+    traction: 95, market: 90, financial: 72, team: 92, riskPenalty: 8,
+    summary: "Перший оборонний єдиноріг України. Морські ударні безпілотники Magura знищили понад 12 кораблів Чорноморського флоту РФ і вперше в історії збили пілотовані гелікоптери та літаки. $50 млн Серії A (березень 2026) при оцінці понад $1 млрд. Об'єднує 9 оборонних компаній.",
+    finMetrics: [
+      "Серія A: $50 млн (березень 2026)",
+      "Інвестори: Shield Capital, Lakestar, Ballistic Ventures",
+      "Зростання замовлень: +450% у 2025 (на сотні $млн)",
+      "Місій виконано: понад 150 000"
+    ],
+    keyMetrics: [
+      "9 об'єднаних оборонних компаній, 1000+ інженерів",
+      "Виробництво: 15 локацій у 6 країнах ЄС",
+      "Переговори про експорт на Близький Схід",
+      "Партнерство з Red Cat (США) для збирання/продажу"
+    ],
+    riskFlags: ["Залежність від конфлікту як основного ринку", "Складніший шлях масштабування в мирний час", "Регуляторні бар'єри експорту"],
+    entryMechanism: "Прямий акціонерний капітал (приватна компанія)",
+    entryMin: "$500 тис. – $5 млн (акредитовані інвестори)",
+    entryStructure: "Кіпрська спеціальна цільова компанія → частка в UForce",
+    entryRisk: "Страхування MIGA / воєнне страхування",
+    verdict: "Найбільш підтверджена бойовими діями оборонна платформа України з верифікованою ринковою оцінкою від провідних венчурних фондів. Стратегічний партнер для виходу на ринки НАТО та союзників. Очікується виведення на публічний ринок у горизонті 12–24 місяців."
+  },
+  {
+    id: "okko",
+    name: "OKKO Group Wind",
+    sector: "energy",
+    sectorLabel: "Відновлювана енергетика",
+    stage: "Проєктне фінансування (будівництво)",
+    score: 85, tier: "A", riskLevel: "low", riskLabel: "Низький",
+    traction: 88, market: 88, financial: 75, team: 85, riskPenalty: 5,
+    summary: "Підрозділ відновлюваної енергетики паливного ритейлера OKKO — перший приватний вітроенергетичний проєкт в Україні, розпочатий з нуля після 2022 року. Реалізується за підтримки трьох міжнародних фінансових установ, що свідчить про найвищий рівень інституційної довіри до проєкту.",
+    finMetrics: [
+      "Фінансування: €157 млн (ЄБРР €60M + МФК €60M + ЧСБР €37M)",
+      "Потужність поточна: 147 МВт → ~$20–25 млн/рік виручки (оцінка)",
+      "Нове придбання: 272 МВт (Тернопільська обл., 2025)",
+      "Запуск 1-ї черги: кінець 2025",
+      "Мета до 2030: ~1 ГВт (600 МВт — вітрові)"
+    ],
+    keyMetrics: [
+      "Перший приватний вітропарк з нуля після 2022",
+      "Скорочення CO₂: 245 000 т/рік",
+      "Запуск 1-ї черги: кінець 2025"
+    ],
+    riskFlags: ["Інфраструктурний ризик (енергосистема)", "Регуляторний ризик тарифів", "Помірний ризик конфліктної зони"],
+    entryMechanism: "Проєктне фінансування / спільне кредитування поряд з ЄБРР/МФК",
+    entryMin: "€5 млн+ (проєктний формат)",
+    entryStructure: "Спеціальна цільова компанія проєктного фінансування (Нідерланди або Кіпр)",
+    entryRisk: "ЄБРР/МФК першочергове фінансування; гарантії Інвестиційної рамки ЄС",
+    verdict: "Найсильніша підтримка МФУ серед усіх енергетичних проєктів. Вхід за справедливою оцінкою у фазі будівництва. Відновлювана енергетика є пріоритетом ЄС для відновлення — забезпечує регуляторний захист. Розширення до 1 ГВт підсилює довгострокові перспективи."
+  },
+  {
+    id: "astarta",
+    name: "Astarta",
+    sector: "agri",
+    sectorLabel: "Агро / Харчова промисловість",
+    stage: "Зріла публічна компанія",
+    score: 85, tier: "A", riskLevel: "low", riskLabel: "Низький",
+    traction: 88, market: 88, financial: 85, team: 88, riskPenalty: 5,
+    summary: "Диверсифікований агропромисловий холдинг: цукровиробництво (найбільший виробник цукру в Україні), соєва переробка, рослинництво (250 000 га), біогаз. Акції торгуються на Варшавській фондовій біржі (тикер AST). Виручка за 9М 2025: €343 млн, 63% — експорт. Флагманський проєкт 2026: перший в Україні завод соєвого протеїнового концентрату (Глобине) за підтримки МФК/ЄС — пакет $80 млн, 100 000 т/рік.",
+    finMetrics: [],
+    keyMetrics: [
+      "Лістинг: Варшавська фондова біржа (WSE, тикер AST)",
+      "Сегменти: цукор · соя · рослинництво · біогаз",
+      "Земельний банк: ~250 000 га",
+      "Виручка 9М 2025: €343 млн (63% — експорт)",
+      "МФК $40 млн (загальний пакет $80 млн від МФК + ЄС + Нідерланди)",
+      "Завод соєвого концентрату: Глобине, 100 000 т/рік, запуск 2026",
+      "Валютний вплив після запуску: $680 млн/рік"
+    ],
+    riskFlags: ["Полтавська область: помірний географічний ризик", "Залежність від врожаїв сої", "Валютний ризик (гривня)"],
+    entryMechanism: "Купівля акцій на Варшавській фондовій біржі (WSE, тикер AST) або спільне інвестування поряд з МФК",
+    entryMin: "Від €1 000 (роздрібний інвестор через брокера WSE); від $1 млн для прямої участі",
+    entryStructure: "Нідерландська холдингова компанія → частка в Astarta",
+    entryRisk: "МФК поглинає перші збитки + страхування MIGA",
+    verdict: "Єдиний диверсифікований агрохолдинг серед публічних українських компаній — цукор, соя, рослинництво та біогаз в одній структурі. WSE-лістинг забезпечує ліквідність. Завод соєвого концентрату 2026 з пакетом МФК/ЄС — каталізатор переоцінки. Консервативний профіль ризику."
+  },
+  {
+    id: "ajax",
+    name: "Ajax Systems",
+    sector: "tech",
+    sectorLabel: "Промислові технології / IoT-безпека",
+    stage: "Передпублічна стадія / Пізнє зростання",
+    score: 78, tier: "B", riskLevel: "low", riskLabel: "Низький",
+    traction: 84, market: 85, financial: 72, team: 90, riskPenalty: 4,
+    summary: "Українська технологічна компанія, що стала провідним європейським виробником розумних охоронних систем. Бізнес-модель поєднує продаж апаратного забезпечення зі щомісячною підпискою на програмне забезпечення. Розширює виробництво в Азії та розробляє власний ШІ-модуль для відеоспостереження. Готується до виходу на публічний ринок.",
+    finMetrics: [
+      "Виручка: ~$200–300 млн (оцінка 2025, зростання ~30%+ р/р)",
+      "Щорічна рекурентна виручка (підписка): ~30–40% від загальної",
+      "Маржа EBITDA: ~20–25% (оцінка)",
+      "Користувачі: 4.5 млн (+29% р/р)",
+      "Профільні встановлювачі: 330 000 (+65% р/р)"
+    ],
+    keyMetrics: [
+      "Ринки: 130+ країн (активне розширення в ЄС)",
+      "Користувачі: 4.5 млн (+29% р/р)",
+      "Новий завод: Ханой, В'єтнам (8 300 м², 1 000+ робочих місць)",
+      "ШІ-модуль 'Нейрон': ціль $100 млн продажів камер",
+      "Передпублічна стадія — вихід на біржу орієнтовно 2026–2027"
+    ],
+    riskFlags: ["Приватна компанія — обмежена фінансова прозорість", "Конкуренція з Bosch, Honeywell, Hikvision", "Залежність виробничих ланцюгів від компонентів з Азії"],
+    entryMechanism: "Венчурний капітал / передпублічний раунд (приватна компанія)",
+    entryMin: "$50 000+ (акредитовані інвестори)",
+    entryStructure: "Через фонди AVentures або SMRK, або прямий передпублічний раунд",
+    entryRisk: "Передпублічна стадія → ліквідність через виведення на біржу за 1–2 роки",
+    verdict: "Найбільш глобально масштабований продуктовий виробник серед українських технологічних компаній. 130+ країн підтверджують відповідність продукту ринку. Компонент підписки забезпечує стабільний потік доходів. Передпублічна стадія — оптимальний момент входу."
+  },
+  {
+    id: "sine",
+    name: "Sine Engineering",
+    sector: "tech",
+    sectorLabel: "Промислові технології / Зв'язок для БПЛА",
+    stage: "Рання зрілість",
+    score: 79, tier: "B", riskLevel: "medium", riskLabel: "Середній",
+    traction: 92, market: 83, financial: 50, team: 78, riskPenalty: 8,
+    summary: "Розробник комунікаційних та навігаційних рішень для безпілотних систем. Продукти подвійного призначення дозволяють працювати як з оборонними замовниками, так і з цивільними виробниками БПЛА.",
+    finMetrics: [
+      "Перша інвестиція фонду URIF (DFC США + Уряд України, $150 млн фонд, березень 2026)",
+      "Клієнти: 150+ виробників БПЛА (зросло з 70 у травні 2025)",
+      "Команда: 450+ осіб (зростання з 200 на початку 2025)",
+      "Подвійне призначення: цивільний + оборонний ринок",
+      "Ринок зв'язку для БПЛА: $5+ млрд до 2027"
+    ],
+    keyMetrics: [
+      "Системи: радіозв'язок + навігація для БПЛА",
+      "Платформа рою 'Пасіка': у розробці",
+    ],
+    riskFlags: ["Залежність від державних замовлень", "Регуляторні ризики контролю за експортом (ITAR)", "Концентрація клієнтів"],
+    entryMechanism: "Спільне інвестування з URIF або пряма участь",
+    entryMin: "$250 тис. – $2 млн",
+    entryStructure: "Нідерландська холдингова компанія або Delaware LLC → Кіпр → Україна",
+    entryRisk: "Підтримка URIF/DFC знижує політичний ризик",
+    verdict: "Відбір URIF (U.S.-Ukraine Reconstruction Investment Fund) — найсильніший можливий державний сигнал підтримки. Подвійне призначення забезпечує диверсифікацію ринку. Рекомендується як стратегічна інвестиція з сильним профілем зниження ризиків."
+  },
+  {
+    id: "esper",
+    name: "Esper Bionics",
+    sector: "pharma",
+    sectorLabel: "Медичні технології / Протезування",
+    stage: "Серія A / Масштабування",
+    score: 74, tier: "B", riskLevel: "low", riskLabel: "Низький",
+    traction: 82, market: 84, financial: 60, team: 80, riskPenalty: 6,
+    summary: "Українська компанія, що розробляє протези нового покоління з керуванням штучним інтелектом та інтерфейсом 'мозок–комп'ютер'. Продукт отримав регуляторне схвалення у США та Канаді, що відкриває доступ до глобального ринку. Попит підкріплений гострою гуманітарною потребою — десятки тисяч ветеранів потребують протезування.",
+    finMetrics: [
+      "Залучено: $5 млн (YZR Capital, ЄБРР $1.25 млн, Horizon Capital u.ventures)",
+      "Разом залучено: ~$7 млн (усі раунди)",
+      "Ринок протезів: $2.1 млрд до 2028 (зростання 6%/рік)",
+      "Ціна Esper Hand: ~$10–15 тис. (пристрій)",
+      "40 000+ ампутованих ветеранів в Україні"
+    ],
+    keyMetrics: [
+      "Схвалення FDA + PDAC (США, 2025)",
+      "Esper Hand 2: водостійкий ШІ-протез (травень 2025)",
+      "Технологія: машинне навчання + інтерфейс 'мозок–комп'ютер'",
+      "Ринки: ЄС + США + глобальний (попит від конфліктів)"
+    ],
+    riskFlags: ["Ризики масштабування апаратного виробництва", "Різні регуляторні шляхи на ринках ЄС", "Тривалий цикл медичних продажів"],
+    entryMechanism: "Пряма акціонерна участь; підтримка ЄІС (Євроради з інновацій)",
+    entryMin: "$500 тис. – $3 млн",
+    entryStructure: "Холдингова компанія ЄС → операційна компанія Esper Bionics",
+    entryRisk: "Схвалення FDA знижує регуляторний ризик на ринку США",
+    verdict: "Унікальне поєднання: гуманітарний попит (ветерани), технологічна перевага (ШІ + інтерфейс 'мозок–комп'ютер') та регуляторна валідація (FDA). Масштабування у США та ЄС підкріплене доведеним продуктом. Правильний момент для спільного інвестування Серії B."
+  },
+  {
+    id: "norda",
+    name: "NORDA Dynamics",
+    sector: "defense",
+    sectorLabel: "Оборона / Автономні системи",
+    stage: "Рання стадія",
+    score: 72, tier: "B", riskLevel: "high", riskLabel: "Високий",
+    traction: 80, market: 88, financial: 42, team: 78, riskPenalty: 7,
+    summary: "Українська компанія раннього етапу, що розробляє системи автономного керування БПЛА для роботи без GPS та в умовах радіоелектронного придушення. Продукти пройшли бойове випробування — 50 000+ розгорнутих модулів. Заснована у 2024, вже залучила міжнародних інвесторів зі Швеції та США.",
+    finMetrics: [
+      "Залучено: $1 млн (вересень 2025)",
+      "Інвестори: Varangians (Швеція), Angel One, MITS Capital, Unpopular VC",
+      "Поставлено: понад 50 000 автономних модулів на передову",
+      "Ринок автономної навігації: $8 млрд до 2028",
+      "Потенціал подвійного призначення: цивільний + оборонний ринок"
+    ],
+    keyMetrics: [
+      "Продукти: Underdog (автономія) + StableLink (стабілізація)",
+      "Команда: ~40 осіб, заснована у 2024"
+    ],
+    riskFlags: ["Рання стадія: обмежені фінансові показники", "Залежність від ескалації / деескалації конфлікту", "Конкуренція з аналогами з інших країн"],
+    entryMechanism: "Прямий акціонерний капітал",
+    entryMin: "$100–500 тис. (посівна стадія)",
+    entryStructure: "Кіпрська спеціальна цільова компанія або пряма участь",
+    entryRisk: "Воєнне страхування",
+    verdict: "Технологія з унікальним стратегічним значенням у сучасній електронній війні. Рання стадія означає вищий ризик, але й вищий потенціал повернення. Рекомендується для ризик-толерантних посівних інвесторів зі стратегічним оборонним фокусом."
+  },
+  {
+    id: "cherry",
+    name: "General Cherry",
+    sector: "defense",
+    sectorLabel: "Оборона / БПЛА-перехоплювачі",
+    stage: "Швидке зростання",
+    score: 76, tier: "B", riskLevel: "high", riskLabel: "Високий",
+    traction: 90, market: 83, financial: 58, team: 74, riskPenalty: 8,
+    summary: "Український розробник та серійний виробник дронів-перехоплювачів, що здобув визнання на ринках союзників. Відібраний до американської оборонної програми Пентагону, уклав угоди про локалізацію виробництва у США та ЄС. Орієнтований на масштабування поза межами України через партнерства з оборонними підрядниками.",
+    finMetrics: [
+      "Виручка 2024: ₴657 млн (~$15 млн, ~⅓ — держзамовлення)",
+      "Виробнича потужність: ~100 000 дронів/місяць",
+      "Програма Пентагону 'Домінування дронів': $1.1 млрд (відібрано)",
+      "Угода з Wilcox Industries (США) — виробництво в Нью-Гемпширі",
+      "Ринок протидронових систем: $10 млрд до 2028"
+    ],
+    keyMetrics: [
+      "Спільне виробництво ЄС: меморандум з хорватською Orqa (квітень 2026)"
+    ],
+    riskFlags: ["Залежність від тривалості конфлікту", "Обмежені публічні фінансові дані за 2025", "Конкуренція зі спорідненими платформами"],
+    entryMechanism: "Прямий акціонерний капітал",
+    entryMin: "$200 тис. – $1 млн",
+    entryStructure: "Кіпрська спеціальна цільова компанія",
+    entryRisk: "Воєнне страхування + захист ланцюга постачання",
+    verdict: "Відбір до програми Пентагону та угоди про виробництво у США і ЄС підтверджують визнання продукту на ринках союзників. Потужність 100 000 дронів/місяць — вражаюча операційна спроможність. Обмеженість публічних даних за 2025 потребує глибшої перевірки."
+  },
+  {
+    id: "agrieye",
+    name: "AgriEye",
+    sector: "agri",
+    sectorLabel: "Агро / Точне землеробство",
+    stage: "Рання стадія зростання",
+    score: 58, tier: "C", riskLevel: "medium", riskLabel: "Середній",
+    traction: 55, market: 74, financial: 35, team: 70, riskPenalty: 6,
+    summary: "Агротехнологічний стартап раннього етапу, що допомагає фермерам приймати рішення на основі даних. Поєднує супутниковий аналіз, дронові знімання та штучний інтелект для підвищення врожайності. Орієнтований на масштабування з України на ринок ЄС.",
+    finMetrics: [
+      "Загальне залучено: ~$250 тис. (посівна стадія)",
+      "Інвестори: Beamline Accelerator, Cleantech Estonia",
+      "Оцінка при останньому раунді: $1 млн (після залучення)",
+      "Ринок точного землеробства: зростання 9.9%/рік",
+      "Ринок агротехнологій в Україні: $150 млн+ до 2027"
+    ],
+    keyMetrics: [
+      "Засновано: 2016 (Київ)",
+      "Технологія: супутник + дрон + штучний інтелект-аналітика",
+      "Ринки: Україна + Польща + розширення в ЄС",
+      "Продукт: моніторинг посівів, аналіз ґрунту, прогноз врожаю",
+      "Клієнти: агрохолдинги та фермерські кооперативи"
+    ],
+    riskFlags: ["Рання стадія: дуже обмежені публічні фінансові дані", "Конкуренція з міжнародними платформами (Trimble, BASF)", "Сезонність та залежність від погодних умов"],
+    entryMechanism: "Пряма акціонерна участь (посівний / раунд Серії A)",
+    entryMin: "$100–500 тис.",
+    entryStructure: "Операційна компанія в Україні + потенційна холдингова компанія ЄС",
+    entryRisk: "Реальний продукт з підтвердженими клієнтами знижує технологічний ризик",
+    verdict: "Один з небагатьох українських агротехнологічних стартапів з верифікованим продуктом і реальними клієнтами серед агрохолдингів. Ринок ЄС як цільовий вектор зростання. Підходить для посівних інвесторів ранньої стадії з фокусом на продовольчу безпеку."
+  }
+];
+
+// ============================================================
+// SECTOR CONFIG
+// ============================================================
+const sectors = {
+  defense: { label: "🎯 Оборона / БПЛА / Подвійне призначення", cssClass: "s-defense", icon: "🎯" },
+  tech:    { label: "⚙️ Промислові технології", cssClass: "s-tech", icon: "⚙️" },
+  agri:    { label: "🌾 Агро / Харчова промисловість", cssClass: "s-agri", icon: "🌾" },
+  fund:    { label: "🏦 Інвестиційні фонди", cssClass: "s-fund", icon: "🏦" },
+  energy:  { label: "⚡ Відновлювана енергетика", cssClass: "s-energy", icon: "⚡" },
+  pharma:  { label: "💊 Медичні технології", cssClass: "s-pharma", icon: "💊" }
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigateTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  document.querySelectorAll('.card.highlighted').forEach(c => c.classList.remove('highlighted'));
+  el.classList.add('highlighted');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => el.classList.remove('highlighted'), 2500);
+}
+
+// ============================================================
+// TIER HELPERS
+// ============================================================
+function getTierColor(tier) {
+  return { A: 'score-A', B: 'score-B', C: 'score-C', D: 'score-D' }[tier] || '';
+}
+function getTierSignal(t) {
+  return { A: 'Пріоритет', B: 'Купувати', C: 'Спостерігати', D: 'Спекулятивна' }[t] || '';
+}
+
+// ============================================================
+// RENDER SUMMARY TABLE
+// ============================================================
+function renderSummaryTable() {
+  const sorted = [...companies].sort((a, b) => b.score - a.score);
+  const tbody = document.getElementById('summaryBody');
+  tbody.innerHTML = sorted.map((c, i) => {
+    const s = sectors[c.sector];
+    const riskClass = { low: 'risk-low', medium: 'risk-medium', high: 'risk-high' }[c.riskLevel];
+    const riskIcon = { low: '🟢', medium: '🟡', high: '🔴' }[c.riskLevel];
+    return `<tr>
+      <td style="color:var(--muted);font-weight:600">${i+1}</td>
+      <td><a href="javascript:void(0)" onclick="navigateTo('${c.id}')" style="font-weight:600;color:var(--accent);cursor:pointer">${c.name}</a></td>
+      <td><span class="sector-tag ${s.cssClass}">${s.icon} ${c.sectorLabel}</span></td>
+      <td><span class="score-num ${getTierColor(c.tier)}">${c.score}</span></td>
+      <td><span class="tier-badge tier-${c.tier}">${c.tier}</span></td>
+      <td style="color:var(--muted);font-size:12px">${c.stage}</td>
+      <td><span class="risk-badge ${riskClass}">${riskIcon} ${c.riskLabel}</span></td>
+      <td style="font-size:12px;color:var(--muted)">${c.entryMechanism}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================================================
+// RENDER COMPANY CARDS
+// ============================================================
+function renderCards() {
+  const sectorOrder = ['defense','tech','agri','fund','energy','pharma'];
+  const contentEl = document.getElementById('sectorContent');
+  sectorOrder.forEach(skey => {
+    const group = companies.filter(c => c.sector === skey);
+    if (!group.length) return;
+    const s = sectors[skey];
+    const div = document.createElement('div');
+    div.style.marginBottom = '40px';
+    const cnt = group.length;
+    const cntLabel = cnt === 1 ? 'можливість' : cnt <= 4 ? 'можливості' : 'можливостей';
+    div.innerHTML = `
+      <div class="sector-header" style="cursor:pointer;user-select:none" onclick="toggleSector('sg-${skey}', this)">
+        <h3>${s.label}</h3>
+        <span class="sector-count">${cnt} ${cntLabel}</span>
+        <span style="margin-left:auto;color:var(--muted);font-size:18px" id="arrow-${skey}">▾</span>
+      </div>
+      <div id="sg-${skey}">
+        <div class="cards-grid">${group.map(c => renderCard(c)).join('')}</div>
+      </div>`;
+    contentEl.appendChild(div);
+  });
+}
+
+function toggleSector(id, header) {
+  const el = document.getElementById(id);
+  const skey = id.replace('sg-', '');
+  const arrow = document.getElementById('arrow-' + skey);
+  if (el.style.display === 'none') { el.style.display = ''; if (arrow) arrow.textContent = '▾'; }
+  else { el.style.display = 'none'; if (arrow) arrow.textContent = '▸'; }
+}
+
+function renderCard(c) {
+  const tierColor = { A: 'var(--tier-a)', B: 'var(--tier-b)', C: 'var(--tier-c)', D: 'var(--tier-d)' }[c.tier];
+  const riskClass = { low: 'risk-low', medium: 'risk-medium', high: 'risk-high' }[c.riskLevel];
+  const riskIcon = { low: '🟢', medium: '🟡', high: '🔴' }[c.riskLevel];
+  const s = sectors[c.sector];
+  const tracW = Math.round(c.traction), marW = Math.round(c.market), finW = Math.round(c.financial), teamW = Math.round(c.team), riskW = Math.round(c.riskPenalty * 10);
+
+  return `<div class="card" id="${c.id}">
+    <div class="card-header">
+      <div>
+        <div class="card-title">${c.name}</div>
+        <div class="card-subtitle" style="margin-top:4px">
+          <span class="sector-tag ${s.cssClass}">${s.icon} ${c.sectorLabel}</span>
+          &nbsp;<span style="color:var(--muted);font-size:11px">${c.stage}</span>
+        </div>
+      </div>
+      <div class="card-score-box">
+        <div class="card-score-big" style="color:${tierColor}">${c.score}</div>
+        <div class="card-tier-label" style="color:${tierColor}">Рівень ${c.tier}</div>
+        <div style="margin-top:4px"><span class="tier-badge tier-${c.tier}" style="font-size:10px">${getTierSignal(c.tier)}</span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-section">
+        <div class="card-section-title">Опис</div>
+        <div class="card-desc">${c.summary}</div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-section-title">Ключові показники</div>
+        <div class="tags-row">
+          ${[...c.finMetrics, ...c.keyMetrics].filter((v,i,a)=>a.indexOf(v)===i).map(m => `<span class="tag highlight">${m}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-section-title">Скоринг за вимірами</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">✅ Підтвердження та динаміка</div><div class="bar-track"><div class="bar-fill bar-validation" style="width:${tracW}%"></div></div><div class="bar-val">${tracW}%</div></div>
+          <div class="bar-row"><div class="bar-label">🌍 Ринковий потенціал</div><div class="bar-track"><div class="bar-fill bar-market" style="width:${marW}%"></div></div><div class="bar-val">${marW}%</div></div>
+          <div class="bar-row"><div class="bar-label">💰 Фінансові показники</div><div class="bar-track"><div class="bar-fill bar-financial" style="width:${finW}%"></div></div><div class="bar-val">${finW}%</div></div>
+          <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bar-team" style="width:${teamW}%"></div></div><div class="bar-val">${teamW}%</div></div>
+          <div class="bar-row"><div class="bar-label">⚠️ Коригування на ризик</div><div class="bar-track"><div class="bar-fill bar-risk" style="width:${riskW}%"></div></div><div class="bar-val">${riskIcon}</div></div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-section-title">🚪 Стратегія входу</div>
+        <div class="entry-box">
+          <div class="entry-row"><span class="entry-key">Механізм входу:</span><span class="entry-val">${c.entryMechanism}</span></div>
+          <div class="entry-row"><span class="entry-key">Мінімальний тікет:</span><span class="entry-val">${c.entryMin}</span></div>
+          <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">${c.entryStructure}</span></div>
+          <div class="entry-row"><span class="entry-key">Зниження ризику:</span><span class="entry-val">${c.entryRisk}</span></div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-section-title">💡 Інвестиційний висновок</div>
+        <div class="verdict">${c.verdict}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// SORT TABLE
+// ============================================================
+let sortDir = {};
+function sortTable(col) {
+  const tbody = document.getElementById('summaryBody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  sortDir[col] = !sortDir[col];
+  rows.sort((a, b) => {
+    let av = a.cells[col].textContent.trim(), bv = b.cells[col].textContent.trim();
+    const an = parseFloat(av), bn = parseFloat(bv);
+    if (!isNaN(an) && !isNaN(bn)) return sortDir[col] ? an - bn : bn - an;
+    return sortDir[col] ? av.localeCompare(bv, 'uk') : bv.localeCompare(av, 'uk');
+  });
+  rows.forEach(r => tbody.appendChild(r));
+  document.querySelectorAll('.summary-table th').forEach((th, i) => {
+    th.classList.toggle('active', i === col);
+    const arrow = th.querySelector('.sort-arrow');
+    if (arrow) arrow.textContent = i === col ? (sortDir[col] ? '↑' : '↓') : '↕';
+  });
+}
+
+// ============================================================
+// ============================================================
+// INIT
+// ============================================================
+renderSummaryTable();
+renderCards();
+</script>
+</body>
+</html>

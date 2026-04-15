@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Будівельний сектор України — Інвестиційний звіт 2025–2026</title>
+<style>
+:root {
+  --bg:        #f6f8fa;
+  --bg2:       #ffffff;
+  --bg3:       #eaeef2;
+  --border:    #d0d7de;
+  --text:      #1f2328;
+  --muted:     #57606a;
+  --blue:      #005bbb;
+  --blue-lt:   #e8f0fb;
+  --yellow:    #ffd700;
+  --yellow-lt: #fffbe6;
+  --green:     #1a7f37;
+  --orange:    #9a6700;
+  --red:       #cf222e;
+  --shadow:    0 1px 4px rgba(0,0,0,0.08);
+  --radius:    8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(135deg,#005bbb 0%,#003d82 100%);padding:48px 32px 40px;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;top:-40px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.10) 0%,transparent 70%);pointer-events:none}
+.header-inner{max-width:1200px;margin:0 auto}
+.header-badge{display:inline-block;background:var(--yellow);color:var(--blue);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;padding:3px 12px;border-radius:20px;margin-bottom:14px}
+.header h1{font-size:26px;font-weight:800;color:#fff;margin-bottom:8px}
+.header p{font-size:14px;color:rgba(255,255,255,0.85);max-width:600px;margin-bottom:24px}
+.hstats{display:flex;gap:32px;flex-wrap:wrap}
+.hstat .val{font-size:22px;font-weight:800;color:var(--yellow)}
+.hstat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:rgba(255,255,255,0.72);margin-top:2px}
+
+/* ── STATS BAR ── */
+.stats-bar{display:flex;flex-wrap:wrap;gap:1px;background:var(--border)}
+.stat-item{flex:1;min-width:150px;background:var(--bg2);padding:18px 22px;text-align:center}
+.stat-item .val{font-size:22px;font-weight:700;color:var(--blue)}
+.stat-item .lbl{font-size:11px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ── NAV ── */
+.sticky-nav{position:sticky;top:0;z-index:100;background:var(--bg2);border-bottom:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:0}
+.nav-link{display:inline-block;padding:10px 16px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s,background .15s}
+.nav-link:hover{color:var(--blue);background:var(--blue-lt);border-bottom-color:var(--blue);text-decoration:none}
+
+/* ── LAYOUT ── */
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.section{padding:36px 0;border-bottom:1px solid var(--border)}
+.section-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px}
+.section-desc{font-size:13px;color:var(--muted);margin-bottom:20px}
+
+/* ── MARKET CARDS ── */
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.market-card{background:var(--bg2);border-left:4px solid var(--blue);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow)}
+.market-card .val{font-size:22px;font-weight:700;color:var(--blue)}
+.market-card .lbl{font-size:12px;color:var(--muted);margin-top:3px}
+.market-card .trend{font-size:11px;font-weight:600;color:var(--green);margin-top:4px}
+
+/* ── SCORING ── */
+.scoring-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.scoring-card{background:var(--bg2);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.scoring-card .dim-code{font-size:28px;font-weight:800;color:var(--blue);line-height:1}
+.scoring-card .dim-name{font-size:15px;font-weight:700;margin:6px 0 3px}
+.scoring-card .dim-weight{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.scoring-card .dim-desc{font-size:13px;color:var(--muted);line-height:1.5}
+.formula-box{background:var(--blue-lt);border-radius:var(--radius);padding:12px 16px;font-family:monospace;font-size:12px;color:var(--blue);margin-bottom:12px}
+.bonus-box{background:var(--yellow-lt);border:1px solid rgba(154,103,0,0.2);border-radius:var(--radius);padding:12px 16px;font-size:13px;color:var(--orange)}
+.bonus-box strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.bonus-item{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed rgba(154,103,0,0.15)}
+.bonus-item:last-child{border:none}
+
+/* ── SUMMARY TABLE ── */
+.table-wrap{overflow-x:auto}
+.summary-table{border-collapse:collapse;min-width:720px;width:100%}
+.summary-table thead{background:var(--bg3)}
+.summary-table th{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);padding:10px 12px;text-align:left;cursor:pointer;user-select:none;white-space:nowrap}
+.summary-table th:hover{background:#d8dde4}
+.summary-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.summary-table tr:hover td{background:rgba(9,105,218,0.04)}
+.score-num{font-size:18px;font-weight:800}
+.score-A{color:var(--green)}
+.score-B{color:var(--blue)}
+.score-C{color:var(--orange)}
+.tier-badge{border-radius:12px;font-weight:700;font-size:12px;padding:2px 9px;display:inline-block;white-space:nowrap;min-width:70px;text-align:center}
+.tier-1{background:rgba(26,127,55,.12);color:#1a7f37;border:1px solid rgba(26,127,55,.3)}
+.tier-2{background:rgba(0,91,187,.12);color:var(--blue);border:1px solid rgba(0,91,187,.3)}
+.tier-3{background:rgba(154,103,0,.12);color:var(--orange);border:1px solid rgba(154,103,0,.3)}
+.risk-badge{border-radius:4px;font-size:11px;font-weight:600;padding:2px 7px;display:inline-block}
+.risk-low{background:rgba(26,127,55,.1);color:var(--green)}
+.risk-medium{background:rgba(154,103,0,.1);color:var(--orange)}
+.risk-high{background:rgba(207,34,46,.1);color:var(--red)}
+
+/* ── COMPANY CARDS ── */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:16px}
+.company-card{background:var(--bg2);border:1px solid var(--border);border-top:4px solid var(--blue);border-radius:var(--radius);box-shadow:var(--shadow);transition:border-color .15s}
+.company-card:hover{border-color:rgba(0,91,187,.45)}
+.card-head{padding:16px 18px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-title{font-size:16px;font-weight:700}
+.card-subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+.card-score-box{text-align:right;flex-shrink:0}
+.card-score-big{font-size:30px;font-weight:800;line-height:1}
+.card-tier-lbl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+.card-body{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.card-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin-bottom:5px}
+.tags-row{display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:var(--bg3);border:1px solid var(--border);color:var(--muted);border-radius:4px;font-size:11px;padding:2px 8px}
+.tag.hl{background:var(--blue-lt);border-color:rgba(0,91,187,.25);color:var(--blue)}
+.tag.est{background:var(--yellow-lt);border-color:rgba(154,103,0,.2);color:var(--orange);font-style:italic}
+.tag.fin{background:rgba(26,127,55,.08);border-color:rgba(26,127,55,.25);color:var(--green);font-weight:600}
+
+/* ── SCORE BARS ── */
+.score-bars{display:flex;flex-direction:column;gap:7px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{font-size:12px;color:var(--muted);width:130px;flex-shrink:0}
+.bar-track{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px}
+.bf-f{background:linear-gradient(90deg,#005bbb,#4493f8)}
+.bf-p{background:linear-gradient(90deg,#1a7f37,#2da44e)}
+.bf-g{background:linear-gradient(90deg,#0a7480,#1b8f9a)}
+.bf-i{background:linear-gradient(90deg,#6639ba,#8250df)}
+.bf-t{background:linear-gradient(90deg,#9a6700,#d4a017)}
+.bar-val{font-size:12px;font-weight:600;color:var(--text);width:22px;text-align:right;flex-shrink:0}
+
+/* ── RISK FLAGS ── */
+.risk-flags{display:flex;flex-wrap:wrap;gap:5px}
+.risk-flag{font-size:11px;background:rgba(154,103,0,.07);border:1px solid rgba(154,103,0,.2);color:var(--orange);padding:2px 8px;border-radius:4px}
+
+/* ── INVEST BOX ── */
+.invest-box{background:var(--bg3);border-radius:var(--radius);padding:12px 14px;border-left:3px solid var(--blue)}
+.invest-box .ib-title{font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.entry-row{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid rgba(208,215,222,.5);font-size:12px}
+.entry-row:last-child{border:none}
+.entry-key{color:var(--muted);min-width:130px;font-weight:500}
+.entry-val{color:var(--text);font-weight:600}
+
+/* ── VERDICT ── */
+.verdict{background:rgba(0,91,187,.05);border:1px solid rgba(0,91,187,.15);border-radius:var(--radius);padding:10px 13px;font-size:13px;line-height:1.6}
+
+/* ── STRATEGY CARDS ── */
+.strategy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.strategy-card{background:var(--bg2);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.strategy-card .s-icon{font-size:22px;margin-bottom:8px}
+.strategy-card .s-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.strategy-card .s-desc{font-size:12px;color:var(--muted);margin-bottom:8px}
+.strategy-example{font-size:11px;background:var(--bg);color:var(--muted);border-radius:4px;padding:4px 8px;margin-top:4px}
+
+/* ── RISKS ── */
+.risks-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.risk-card{background:var(--bg2);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.risk-card h3{font-size:14px;font-weight:700;margin-bottom:12px}
+.risk-item{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+.risk-item:last-child{border:none}
+.risk-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.rd-bad{background:var(--red)}
+.rd-good{background:var(--green)}
+
+/* ── PROG TABLE ── */
+.prog-table{border-collapse:collapse;width:100%}
+.prog-table th{background:var(--bg3);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);padding:10px 12px;text-align:left}
+.prog-table td{font-size:13px;padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--border)}
+.prog-table tr:last-child td{border:none}
+
+/* ── FOOTER ── */
+.footer{background:var(--blue);color:rgba(255,255,255,.82);padding:28px 32px;font-size:12px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer h4{color:#fff;font-size:13px;font-weight:700;margin-bottom:12px}
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:4px 24px}
+.sources-grid a{color:rgba(255,255,255,.72);font-size:11px}
+.sources-grid a:hover{color:#fff}
+.footer-disc{margin-top:16px;font-size:11px;opacity:.6;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+
+/* ── TIER SECTION HEADER ── */
+.tier-section-hdr{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.tier-section-hdr .tier-badge{font-size:13px;padding:4px 14px}
+.tier-section-hdr span{font-size:14px;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  .risks-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .header h1{font-size:20px}
+  .cards-grid{grid-template-columns:1fr}
+  .scoring-grid{grid-template-columns:1fr 1fr}
+  .hstats{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">Інвестиційний звіт · Квітень 2026</div>
+    <h1>Будівельний сектор України 2025–2026</h1>
+    <p>Аналіз 11 компаній — від лідерів ринку до венчурних ставок на відбудову.<br>Скоринг оптимізовано під капіталоємну галузь та воєнний контекст.</p>
+    <div class="hstats">
+      <div class="hstat"><div class="val">11</div><div class="lbl">компаній у звіті</div></div>
+      <div class="hstat"><div class="val">UAH 248 млрд</div><div class="lbl">обсяг будівельних робіт в Україні 2025 (+24% до 2024)</div></div>
+      <div class="hstat"><div class="val">EUR 4 млрд</div><div class="lbl">потенціал IFC — інноваційне будівництво</div></div>
+      <div class="hstat"><div class="val">USD 500+ млрд</div><div class="lbl">загальна потреба у відновленні України</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="val">USD 105 млн</div><div class="lbl">Dragon Capital Rebuild Ukraine Fund (перший раунд січень 2026)</div></div>
+  <div class="stat-item"><div class="val">EUR 100 млн</div><div class="lbl">EBRD — програма доступного житла</div></div>
+  <div class="stat-item"><div class="val">+11,7%</div><div class="lbl">прогноз середньорічного зростання будівельної галузі 2026–2029</div></div>
+  <div class="stat-item"><div class="val">~46%</div><div class="lbl">Захід України: зростання частки у будівельних дозволах — 40% (2024) → 46% (2025)</div></div>
+  <div class="stat-item"><div class="val">17 000</div><div class="lbl">нових робочих місць від інноваційного будівництва (IFC)</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ STICKY NAV -->
+<div class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#market" class="nav-link">Ринок</a>
+    <a href="#methodology" class="nav-link">Методологія</a>
+    <a href="#ranking" class="nav-link">Рейтинг</a>
+    <a href="#companies" class="nav-link">Компанії</a>
+    <a href="#strategies" class="nav-link">Стратегії</a>
+    <a href="#risks" class="nav-link">Ризики</a>
+    <a href="#programs" class="nav-link">Програми МФО</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ MARKET OVERVIEW -->
+<div id="market" class="section">
+  <div class="container">
+    <div class="section-title">Огляд ринку</div>
+    <div class="section-desc">Актуальні ринкові показники станом на початок 2026 року (дані за 2025 рік). МФО — міжнародні фінансові організації.</div>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="val">UAH 248 млрд</div>
+        <div class="lbl">Обсяг будівельних робіт в Україні 2025</div>
+        <div class="trend">▲ +24% до 2024 р. · Прогноз +9–11%/рік у 2026–2028</div>
+      </div>
+      <div class="market-card">
+        <div class="val">+27,4%</div>
+        <div class="lbl">Зростання нежитлового будівництва у 2025 році</div>
+        <div class="trend">Житлове: +13,6% · Прогноз середньорічного зростання +11,7% у 2026–2029</div>
+      </div>
+      <div class="market-card">
+        <div class="val">61 000</div>
+        <div class="lbl">Квартир введено в Україні у 2025 році</div>
+        <div class="trend">2,5+ млн домогосподарств потребують житла</div>
+      </div>
+      <div class="market-card">
+        <div class="val">13%</div>
+        <div class="lbl">Житлового фонду пошкоджено або знищено</div>
+        <div class="trend">5,9 млн м² житла знищено · потреба USD 80+ млрд на відновлення</div>
+      </div>
+      <div class="market-card">
+        <div class="val">UAH 58 600/м²</div>
+        <div class="lbl">Середня ціна квартир у Львові 2025</div>
+        <div class="trend">Одеса: UAH 47 100/м² (+19%) · Львів — найактивніший ринок Заходу</div>
+      </div>
+      <div class="market-card">
+        <div class="val">100 000+</div>
+        <div class="lbl">Одиниць модульного житла — потреба до 2027 р. (ВПО)</div>
+        <div class="trend">Unitfab, Budmall — ставка на цей сегмент</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ METHODOLOGY -->
+<div id="methodology" class="section">
+  <div class="container">
+    <div class="section-title">Методологія скорингу</div>
+    <div class="section-desc" style="font-size:15px;">П'ять вимірів, оптимізованих під капіталоємну будівельну галузь та умови воєнного часу. Максимум — 100 балів + реконструкційний бонус.</div>
+
+    <div class="scoring-grid">
+      <div class="scoring-card">
+        <div class="dim-code">F</div>
+        <div class="dim-name">Фінансове здоров'я</div>
+        <div class="dim-weight">30%</div>
+        <div class="dim-desc">
+          <b>EBITDA</b> (прибуток до відсотків, податків та амортизації): >18%=10, 12–18%=8, &lt;8%=3<br>
+          <b>D/E</b> (борг до власного капіталу): &lt;0.3=10, 0.3–0.6=8, >1.0=2<br>
+          Ліквідність: >2.5=10, 2.0–2.5=8, &lt;1.5=5<br>
+          <b>CAGR</b> (середньорічний темп зростання): >30%=10, 20–30%=8
+        </div>
+      </div>
+      <div class="scoring-card">
+        <div class="dim-code">P</div>
+        <div class="dim-name">Портфель та ринок</div>
+        <div class="dim-weight">25%</div>
+        <div class="dim-desc">
+          Обсяг ProZorro-тендерів: >UAH 1 млрд=10<br>
+          % виконання контрактів: >90%=10, 80–90%=8<br>
+          Введені м² житла / ринкова частка<br>
+          Диверсифікація портфелю проєктів
+        </div>
+      </div>
+      <div class="scoring-card">
+        <div class="dim-code">G</div>
+        <div class="dim-name">Географічний ризик</div>
+        <div class="dim-weight">20%</div>
+        <div class="dim-desc">
+          Безпечна зона: Захід=10, Центр=7, Південь=4, Схід=1<br>
+          Диверсифікація регіонів присутності<br>
+          Ризик ракетних ударів по активах<br>
+          Відстань від лінії фронту
+        </div>
+      </div>
+      <div class="scoring-card">
+        <div class="dim-code">I</div>
+        <div class="dim-name">Інвест. привабливість</div>
+        <div class="dim-weight">15%</div>
+        <div class="dim-desc">
+          <b>UBO</b>-прозорість (кінцевий бенефіціарний власник)<br>
+          EBRD/IFC-відповідність<br>
+          <b>ESG</b> (екологічне, соціальне та корпоративне управління)<br>
+          Відсутність боргів/судових спорів
+        </div>
+      </div>
+      <div class="scoring-card">
+        <div class="dim-code">T</div>
+        <div class="dim-name">Команда та стратегія</div>
+        <div class="dim-weight">10%</div>
+        <div class="dim-desc">
+          Років на ринку: >20=10, 10–20=7, &lt;10=4<br>
+          Трек-рекорд з 2022 (робота в умовах війни)<br>
+          Вертикальна інтеграція: +2 бали<br>
+          Прозорість управління
+        </div>
+      </div>
+    </div>
+
+    <div class="formula-box" style="font-size:15px;font-weight:700;">
+      Загальний бал = ( 0.30×F + 0.25×P + 0.20×G + 0.15×I + 0.10×T ) × 10&nbsp;&nbsp;+&nbsp;&nbsp;Реконструкційний бонус (макс. +5)
+    </div>
+
+    <div class="bonus-box">
+      <strong>Реконструкційний бонус (0–5 балів)</strong>
+      <div class="bonus-item"><span>Базування у безпечній зоні (Захід України)</span><span>+2</span></div>
+      <div class="bonus-item"><span>Відповідність критеріям EBRD/IFC (Міжнар. фін. організацій)</span><span>+2</span></div>
+      <div class="bonus-item"><span>Модульне / зелене будівництво</span><span>+1</span></div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:180px;background:rgba(26,127,55,.07);border:1px solid rgba(26,127,55,.25);border-radius:var(--radius);padding:14px 18px;">
+        <div style="font-size:22px;font-weight:800;color:var(--green);">3</div>
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-top:2px;">Рівень 1 — Найвищий пріоритет</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">80+ балів · Лідери ринку з підтвердженою фінансовою звітністю</div>
+        <div style="font-size:11px;color:var(--green);margin-top:6px;line-height:1.6;">RIEL · Ковальська ІБГ · KAN Development</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:rgba(0,91,187,.07);border:1px solid rgba(0,91,187,.25);border-radius:var(--radius);padding:14px 18px;">
+        <div style="font-size:22px;font-weight:800;color:var(--blue);">6</div>
+        <div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:2px;">Рівень 2 — Рекомендується</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">60–79 балів · Стабільний бізнес з помірним зростанням</div>
+        <div style="font-size:11px;color:var(--blue);margin-top:6px;line-height:1.6;">Інтергал-Буд · Автомагістраль-Південь · Кадорр Груп · Будхаус Груп · Столиця Груп · Alliance Novobud</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:rgba(154,103,0,.07);border:1px solid rgba(154,103,0,.25);border-radius:var(--radius);padding:14px 18px;">
+        <div style="font-size:22px;font-weight:800;color:var(--orange);">2</div>
+        <div style="font-size:12px;font-weight:700;color:var(--orange);margin-top:2px;">Рівень 3 — Венчурна ставка</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">&lt;60 балів · Ранній етап, модульне будівництво, ВПО-житло</div>
+        <div style="font-size:11px;color:var(--orange);margin-top:6px;line-height:1.6;">Unitfab · Budmall</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ RANKING TABLE -->
+<div id="ranking" class="section">
+  <div class="container">
+    <div class="section-title">Рейтингова таблиця</div>
+    <div class="section-desc">Бали розраховані за будівельною методологією + реконструкційний бонус.</div>
+    <div class="table-wrap">
+      <table class="summary-table" id="summary-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Компанія</th>
+            <th>Рівень</th>
+            <th>Спеціалізація</th>
+            <th>Бал ▼</th>
+            <th>F</th>
+            <th>P</th>
+            <th>G</th>
+            <th>I</th>
+            <th>T</th>
+            <th>Виручка</th>
+            <th>CAGR</th>
+            <th>Ризик</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td><td><strong>RIEL</strong></td>
+            <td><span class="tier-badge tier-1">Рівень 1</span></td>
+            <td style="color:var(--muted);font-size:12px">Житлове будівництво</td>
+            <td><span class="score-num score-A">93</span></td>
+            <td>8.5</td><td>8.5</td><td>10</td><td>9</td><td>8</td>
+            <td><span class="tag est">~UAH 2,4 млрд 2024</span></td>
+            <td style="font-weight:600">+33,3%</td>
+            <td><span class="risk-badge risk-low">Низький</span></td>
+          </tr>
+          <tr>
+            <td>2</td><td><strong>Ковальська ІБГ</strong></td>
+            <td><span class="tier-badge tier-1">Рівень 1</span></td>
+            <td style="color:var(--muted);font-size:12px">Матеріали + Девелопмент</td>
+            <td><span class="score-num score-A">90</span></td>
+            <td>9.5</td><td>8.5</td><td>7</td><td>9</td><td>10</td>
+            <td><span class="tag est">~UAH 10,3 млрд 2024</span></td>
+            <td style="font-weight:600">+21,4%</td>
+            <td><span class="risk-badge risk-low">Низький</span></td>
+          </tr>
+          <tr>
+            <td>3</td><td><strong>KAN Development</strong></td>
+            <td><span class="tier-badge tier-1">Рівень 1</span></td>
+            <td style="color:var(--muted);font-size:12px">Преміум екосистеми</td>
+            <td><span class="score-num score-A">86</span></td>
+            <td>9</td><td>8</td><td>7</td><td>9</td><td>8</td>
+            <td><span class="tag est">~UAH 5,0 млрд 2024</span></td>
+            <td style="font-weight:600">+31,0%</td>
+            <td><span class="risk-badge risk-medium">Помірний</span></td>
+          </tr>
+          <tr>
+            <td>4</td><td><strong>Інтергал-Буд</strong></td>
+            <td><span class="tier-badge tier-2">Рівень 2</span></td>
+            <td style="color:var(--muted);font-size:12px">Масове житло</td>
+            <td><span class="score-num score-B">74</span></td>
+            <td>10</td><td>8</td><td>5</td><td>7</td><td>7</td>
+            <td><span class="tag est">~UAH 5,7 млрд 2024</span></td>
+            <td style="font-weight:600">+35,5%</td>
+            <td><span class="risk-badge risk-medium">Помірний</span></td>
+          </tr>
+          <tr>
+            <td>5</td><td><strong>Автомагістраль-Південь</strong></td>
+            <td><span class="tier-badge tier-2">Рівень 2</span></td>
+            <td style="color:var(--muted);font-size:12px">Інфраструктура / Дороги</td>
+            <td><span class="score-num score-B">72</span></td>
+            <td>10</td><td>7</td><td>4</td><td>7</td><td>7</td>
+            <td><span class="tag hl">UAH 10,2 млрд 2025 / 13,2 млрд 2024</span></td>
+            <td style="font-weight:600">+60,0% '24</td>
+            <td><span class="risk-badge risk-medium">Середній</span></td>
+          </tr>
+          <tr>
+            <td>6</td><td><strong>Кадорр Груп</strong></td>
+            <td><span class="tier-badge tier-2">Рівень 2</span></td>
+            <td style="color:var(--muted);font-size:12px">Регіональний девелопер</td>
+            <td><span class="score-num score-B">67</span></td>
+            <td>8</td><td>7</td><td>4</td><td>7</td><td>7</td>
+            <td><span class="tag est">~UAH 3,7 млрд 2024 · ~33% Одеса</span></td>
+            <td style="font-weight:600">+26,1%</td>
+            <td><span class="risk-badge risk-medium">Середній</span></td>
+          </tr>
+          <tr>
+            <td>7</td><td><strong>Unitfab</strong></td>
+            <td><span class="tier-badge tier-3">Рівень 3</span></td>
+            <td style="color:var(--muted);font-size:12px">Модульне житло</td>
+            <td><span class="score-num score-B">65</span></td>
+            <td>5</td><td>5</td><td>8</td><td>8</td><td>7</td>
+            <td><span class="tag est">~USD 3–8 млн 2024</span></td>
+            <td style="font-weight:600">+100–200%/рік</td>
+            <td><span class="risk-badge risk-high">Високий</span></td>
+          </tr>
+          <tr>
+            <td>8</td><td><strong>Будхаус Груп</strong></td>
+            <td><span class="tier-badge tier-2">Рівень 2</span></td>
+            <td style="color:var(--muted);font-size:12px">Середній сегмент</td>
+            <td><span class="score-num score-B">64</span></td>
+            <td>7</td><td>6</td><td>5</td><td>7</td><td>7</td>
+            <td><span class="tag est">~UAH 1,8 млрд 2024</span></td>
+            <td style="font-weight:600">~+20%</td>
+            <td><span class="risk-badge risk-medium">Помірний</span></td>
+          </tr>
+          <tr>
+            <td>9</td><td><strong>Столиця Груп</strong></td>
+            <td><span class="tier-badge tier-2">Рівень 2</span></td>
+            <td style="color:var(--muted);font-size:12px">Середній сегмент</td>
+            <td><span class="score-num score-B">62</span></td>
+            <td>7</td><td>6</td><td>5</td><td>6</td><td>7</td>
+            <td><span class="tag est">~UAH 1,5 млрд 2024</span></td>
+            <td style="font-weight:600">~+18%</td>
+            <td><span class="risk-badge risk-medium">Помірний</span></td>
+          </tr>
+          <tr>
+            <td>10</td><td><strong>Alliance Novobud</strong></td>
+            <td><span class="tier-badge tier-2">Рівень 2</span></td>
+            <td style="color:var(--muted);font-size:12px">Приміське житло</td>
+            <td><span class="score-num score-B">60</span></td>
+            <td>6</td><td>6</td><td>5</td><td>6</td><td>7</td>
+            <td><span class="tag est">~UAH 1,15 млрд 2024</span></td>
+            <td style="font-weight:600">~+15%</td>
+            <td><span class="risk-badge risk-medium">Помірний</span></td>
+          </tr>
+          <tr>
+            <td>11</td><td><strong>Budmall</strong></td>
+            <td><span class="tier-badge tier-3">Рівень 3</span></td>
+            <td style="color:var(--muted);font-size:12px">SIP-панелі / ВПО-житло</td>
+            <td><span class="score-num score-C">55</span></td>
+            <td>4</td><td>4</td><td>7</td><td>7</td><td>6</td>
+            <td><span class="tag fin">~USD 700K 2024</span></td>
+            <td style="font-weight:600">+100%/рік</td>
+            <td><span class="risk-badge risk-high">Високий</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ COMPANY CARDS -->
+<div id="companies" class="section">
+  <div class="container">
+    <div class="section-title">Детальні профілі компаній</div>
+    <div class="section-desc">Рівень 1 — повний аналіз. Рівень 2 і 3 — стислі профілі.</div>
+
+    <!-- TIER 1 -->
+    <div class="tier-section-hdr">
+      <span class="tier-badge tier-1">Рівень 1</span>
+      <span>Найвищий пріоритет — Клас A (80+)</span>
+    </div>
+    <div class="cards-grid">
+
+      <!-- RIEL -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">RIEL</div>
+            <div class="card-subtitle">Житлове будівництво · Львів · з 2003 р. · ЄДРПОУ 35394820</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-A">93</div>
+            <div class="card-tier-lbl">Рівень 1 · Клас A</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Один із найбільших девелоперів Заходу України з потужною присутністю у Львові та Києві. Лідер за географічною безпекою: Львів є головним хабом міжнародної допомоги від ЄС і найбільш захищеним великим містом країни. Стабільно утримує понад 16% ринку первинного житла Львова, поєднуючи масштаб із впізнаваністю бренду серед місцевих покупців.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 2,4 млрд виручка 2024</span>
+              <span class="tag fin">EBITDA ~18% 2024</span>
+              <span class="tag fin">D/E ~0.41 2024</span>
+              <span class="tag hl">+33,3% CAGR виручки</span>
+              <span class="tag hl">1 964 квартири введено 2025</span>
+              <span class="tag hl">16,3% ринку Львова 2025</span>
+              <span class="tag hl">2-е місце LUN Awards 2026</span>
+              <span class="tag hl">6 нових проєктів 2025</span>
+              <span class="tag hl">UAH 650+ млн ProZorro 2023–2025</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Оцінка за вимірами (1–10)</div>
+            <div class="score-bars">
+              <div class="bar-row"><div class="bar-label">F — Фінанси</div><div class="bar-track"><div class="bar-fill bf-f" style="width:85%"></div></div><div class="bar-val">8.5</div></div>
+              <div class="bar-row"><div class="bar-label">P — Портфель</div><div class="bar-track"><div class="bar-fill bf-p" style="width:85%"></div></div><div class="bar-val">8.5</div></div>
+              <div class="bar-row"><div class="bar-label">G — Географія</div><div class="bar-track"><div class="bar-fill bf-g" style="width:100%"></div></div><div class="bar-val">10</div></div>
+              <div class="bar-row"><div class="bar-label">I — Інвест.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:90%"></div></div><div class="bar-val">9</div></div>
+              <div class="bar-row"><div class="bar-label">T — Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:80%"></div></div><div class="bar-val">8</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Менший масштаб виручки vs Київ-гравці</span>
+              <span class="risk-flag">Обмежена прозорість публічної звітності</span>
+              <span class="risk-flag">Ринок Львова — насичується</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Недоступно для прямих інвестицій (приватна компанія без розкриття); спільне інвестування через фонд</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">EUR 5 млн (co-invest МФО); USD 1 млн (Dragon Capital)</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">EBRD (Європ. банк реконстр. та розвитку) · IFC (International Finance Corporation) · Horizon Capital</div></div>
+            <div class="entry-row"><div class="entry-key">Реконструкційний бонус</div><div class="entry-val">+5 балів (Захід +2 · МФО-відповідність +2 · ESG +1)</div></div>
+          </div>
+          <div class="verdict">
+            Найкраща географічна позиція в Україні + найшвидше зростання серед великих гравців + максимальний реконструкційний бонус. Ідеальний вибір для інвесторів з фокусом на відбудову у форматі євроінтеграції.          </div>
+        </div>
+      </div>
+
+      <!-- КОВАЛЬСЬКА -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Ковальська ІБГ</div>
+            <div class="card-subtitle">Матеріали + Девелопмент · Київ · з 1991 р. · ЄДРПОУ 13480674</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-A">90</div>
+            <div class="card-tier-lbl">Рівень 1 · Клас A</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Найбільший виробник будівельних матеріалів в Україні та один з провідних девелоперів. Вертикально інтегрована група: власні гранітні кар'єри, бетонні та цегляні заводи, девелопмент. Підприємства у 4 регіонах. Найнижче боргове навантаження та найвища операційна маржа серед великих гравців — результат 33-річного розвитку.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 10,3 млрд виручка 2024</span>
+              <span class="tag fin">EBITDA ~20% 2024</span>
+              <span class="tag fin">D/E ~0.24 2024</span>
+              <span class="tag est">Ліквідність ~3.22 2024</span>
+              <span class="tag hl">+21,4% CAGR виручки</span>
+              <span class="tag hl">UAH 1,2+ млрд ProZorro 2023–2025</span>
+              <span class="tag">Виконання тендерів ~85%</span>
+              <span class="tag">4 виробничих регіони</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Оцінка за вимірами (1–10)</div>
+            <div class="score-bars">
+              <div class="bar-row"><div class="bar-label">F — Фінанси</div><div class="bar-track"><div class="bar-fill bf-f" style="width:95%"></div></div><div class="bar-val">9.5</div></div>
+              <div class="bar-row"><div class="bar-label">P — Портфель</div><div class="bar-track"><div class="bar-fill bf-p" style="width:85%"></div></div><div class="bar-val">8.5</div></div>
+              <div class="bar-row"><div class="bar-label">G — Географія</div><div class="bar-track"><div class="bar-fill bf-g" style="width:70%"></div></div><div class="bar-val">7</div></div>
+              <div class="bar-row"><div class="bar-label">I — Інвест.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:90%"></div></div><div class="bar-val">9</div></div>
+              <div class="bar-row"><div class="bar-label">T — Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:100%"></div></div><div class="bar-val">10</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Київ — ризик ракетних ударів</span>
+              <span class="risk-flag">Виручка від матеріалів залежить від темпів відбудови — затримка фінансування знижує попит</span>
+              <span class="risk-flag">Обмежена публічна звітність за 2024–2025</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Недоступно для прямих інвестицій (приватна компанія без розкриття); стратегічне придбання частки</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 5–50 млн (прямо); EUR 5+ млн (через EBRD)</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">EBRD · IFC · Dragon Capital Rebuild Ukraine Fund</div></div>
+            <div class="entry-row"><div class="entry-key">Реконструкційний бонус</div><div class="entry-val">+3 бали (МФО-відповідність +2 · матеріали відбудови +1)</div></div>
+          </div>
+          <div class="verdict">
+            Лідер ринку будматеріалів з унікальною вертикальною інтеграцією, мінімальним боргом (D/E 0.24) та найвищою рентабельністю за EBITDA (20%). Пряма ставка на весь цикл відбудови — від видобутку до девелопменту.          </div>
+        </div>
+      </div>
+
+      <!-- KAN -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">KAN Development</div>
+            <div class="card-subtitle">Преміум екосистеми · Київ · з 2001 р. · ЄДРПОУ 32896597</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-A">86</div>
+            <div class="card-tier-lbl">Рівень 1 · Клас A</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Девелопер року 2025 за версією Ukrainian Building Awards (церемонія грудень 2025). Унікальна концепція "закритих екосистем": 60 000+ мешканців у завершених комплексах. Незалежне фінансування кожного проєкту без перехресного субсидування — найвища фінансова дисципліна серед київських гравців. 15+ проєктів на різних стадіях будівництва станом на 2025–2026 рр.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 5,0 млрд виручка 2024</span>
+              <span class="tag fin">EBITDA ~20% 2024</span>
+              <span class="tag fin">D/E ~0.46 2024</span>
+              <span class="tag hl">+31,0% CAGR виручки</span>
+              <span class="tag hl">60 000+ мешканців у завершених ЖК</span>
+              <span class="tag hl">15+ активних проєктів 2025–2026</span>
+              <span class="tag hl">Незалежне фінансування кожного проєкту</span>
+              <span class="tag hl">UAH 900+ млн ProZorro 2023–2025</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Оцінка за вимірами (1–10)</div>
+            <div class="score-bars">
+              <div class="bar-row"><div class="bar-label">F — Фінанси</div><div class="bar-track"><div class="bar-fill bf-f" style="width:90%"></div></div><div class="bar-val">9</div></div>
+              <div class="bar-row"><div class="bar-label">P — Портфель</div><div class="bar-track"><div class="bar-fill bf-p" style="width:80%"></div></div><div class="bar-val">8</div></div>
+              <div class="bar-row"><div class="bar-label">G — Географія</div><div class="bar-track"><div class="bar-fill bf-g" style="width:70%"></div></div><div class="bar-val">7</div></div>
+              <div class="bar-row"><div class="bar-label">I — Інвест.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:90%"></div></div><div class="bar-val">9</div></div>
+              <div class="bar-row"><div class="bar-label">T — Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:80%"></div></div><div class="bar-val">8</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Київ — ризик ракетних ударів</span>
+              <span class="risk-flag">Преміум-сегмент чутливий до кризи купівельної спроможності</span>
+              <span class="risk-flag">Обмежена географічна диверсифікація</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Недоступно для прямих інвестицій (приватна компанія без розкриття); спільне інвестування через фонд</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 5–30 млн (прямо); USD 1–10 млн (Dragon Capital)</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">Dragon Capital Rebuild Ukraine Fund · EBRD</div></div>
+            <div class="entry-row"><div class="entry-key">Реконструкційний бонус</div><div class="entry-val">+2 бали (МФО-відповідність +2)</div></div>
+          </div>
+          <div class="verdict">
+            Найсильніший бренд Києва, найвища рентабельність за EBITDA у преміум-сегменті (20%), підтверджена відзнака ринку. Екосистемна модель формує лояльність та захист від цінової конкуренції.          </div>
+        </div>
+      </div>
+
+    </div><!-- /tier-1 cards -->
+
+    <!-- TIER 2 -->
+    <div class="tier-section-hdr">
+      <span class="tier-badge tier-2">Рівень 2</span>
+      <span>Рекомендується — Клас B (60–79)</span>
+    </div>
+    <div class="cards-grid">
+
+      <!-- ІНТЕРГАЛ-БУД -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Інтергал-Буд</div>
+            <div class="card-subtitle">Масове житло · Київ · з 2003 р. · ЄДРПОУ 32782134</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-B">74</div>
+            <div class="card-tier-lbl">Рівень 2 · Клас B</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Найбільший за обсягом введеного житла девелопер України у сегменті масового попиту. Єдина компанія з підтвердженою активністю одночасно в чотирьох великих містах — Києві, Харкові, Одесі та Дніпрі, — що забезпечує природну диверсифікацію портфелю. Зберігав темп будівництва впродовж усього повномасштабного вторгнення, демонструючи операційну стійкість, недосяжну для менших гравців.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 5,7 млрд виручка 2024</span>
+              <span class="tag fin">~EBITDA 12–15% / UAH 680–855 млн 2024</span>
+              <span class="tag fin">D/E ~0.86 2024</span>
+              <span class="tag fin">+35,5% CAGR</span>
+              <span class="tag hl">194 617 м² введено 2025 · 1 702 кв.</span>
+              <span class="tag hl">358 500 м² введено 2024 · 2 973 кв.</span>
+              <span class="tag hl">#1 LUN Awards 2026</span>
+              <span class="tag hl">Ukrainian Building Awards 2025 · лідер за обсягом введеного житла</span>
+              <span class="tag">Київ / Харків / Одеса / Дніпро</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Вищий борговий тиск (D/E 0.86)</span>
+              <span class="risk-flag">Присутність у Харкові та Одесі — підвищений ризик</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Проєктне фінансування окремих ЖК</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 500K+</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">Банки · family offices (сімейні інвестиційні фонди)</div></div>
+          </div>
+          <div class="verdict">Найбільший обсяг ринку + максимальний CAGR (середньорічний темп зростання) = агресивна ставка на масове житло. Рекомендується для інвесторів з вищою толерантністю до боргового ризику.</div>
+        </div>
+      </div>
+
+      <!-- АВТОМАГІСТРАЛЬ-ПІВДЕНЬ -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Автомагістраль-Південь</div>
+            <div class="card-subtitle">Інфраструктура / Дороги · Одеса · Держконтракти</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-B">72</div>
+            <div class="card-tier-lbl">Рівень 2 · Клас B</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Абсолютний лідер ринку за обсягом виручки: UAH 10,2 млрд у 2025 р., UAH 13,2 млрд у 2024 р. (+60%). Прибуток UAH 1,36 млрд у 2024 р. — рекорд галузі. Переможець ProZorro Awards 2025. Спеціалізується на дорожньому та інфраструктурному будівництві, утримує ~27% ринку топ-10 підрядників. Пряма ставка на держпрограми відновлення доріг та мостів.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">UAH 13,2 млрд виручка 2024</span>
+              <span class="tag fin">~EBITDA 10–14% / UAH 1,3–1,85 млрд 2024</span>
+              <span class="tag fin">UAH 1,36 млрд прибуток 2024</span>
+              <span class="tag fin">UAH 10,2 млрд виручка 2025</span>
+              <span class="tag hl">ProZorro Awards 2025 🏆</span>
+              <span class="tag hl">UAH 1,54 млрд сплачено до бюджету 2024</span>
+              <span class="tag">~27% ринку топ-10 підрядників</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Одеса — середній географічний ризик</span>
+              <span class="risk-flag">Залежність від держзамовлень</span>
+              <span class="risk-flag">Обмежена публічна звітність</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Боргове фінансування / облігації інфраструктурних проєктів</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 100K+</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">USAID (Агентство США з міжнар. розвитку) · EBRD</div></div>
+          </div>
+          <div class="verdict">Найбільша виручка і прибуток в галузі — ідеально для консервативних інвесторів у інфраструктурний борговий інструмент.</div>
+        </div>
+      </div>
+
+      <!-- КАДОРР -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Кадорр Груп</div>
+            <div class="card-subtitle">Регіональний девелопер · Одеса + Київ · з 2007 р. · ЄДРПОУ 38484285</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-B">67</div>
+            <div class="card-tier-lbl">Рівень 2 · Клас B</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Беззаперечний лідер девелопменту Одеси (~33% ринку у 2025 р.) з виходом на київський ринок. Флагманський проєкт KADORR City формує новий міський формат. Хороші фінансові показники (EBITDA ~15%, D/E ~0.61). Після смерті засновника Аднана Ківана (2024) управління перейшло до Руслана Ківана. Ставка на відбудову півдня після закінчення активної фази конфлікту.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 3,7 млрд виручка 2024</span>
+              <span class="tag fin">EBITDA ~15% 2024</span>
+              <span class="tag fin">D/E ~0.61 2024</span>
+              <span class="tag fin">+26,1% CAGR</span>
+            </div>
+            <div class="tags-row" style="margin-top:6px">
+              <span class="tag hl">~33% ринку Одеси 2025</span>
+              <span class="tag hl">KADORR City — новий міський формат</span>
+              <span class="tag">#1 Одеса · UAH 47 100/м² +19% 2025</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Одеса — ризик ракетних і морських загроз</span>
+              <span class="risk-flag">D/E вищий за оптимальний для галузі</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Проєктне фінансування окремих ЖК</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 500K+</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">Family offices · Регіональні банки</div></div>
+          </div>
+          <div class="verdict">Для інвесторів з вищою толерантністю до ризику, які роблять ставку на відбудову півдня України. Рекомендується за умови стабілізації ситуації в Одеському регіоні.</div>
+        </div>
+      </div>
+
+      <!-- БУДХАУС / СТОЛИЦЯ / ALLIANCE — компактні -->
+      <div class="company-card">
+        <div class="card-head">
+          <div><div class="card-title">Будхаус Груп</div><div class="card-subtitle">Середній сегмент · Київ · з 2007 р.</div></div>
+          <div class="card-score-box"><div class="card-score-big score-B">64</div><div class="card-tier-lbl">Рівень 2 · Клас B</div></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Київський девелопер середнього цінового сегменту з понад 10 реалізованими ЖК переважно у спальних районах столиці (Святошинський, Дарницький, Деснянський). Компанія орієнтована на масовий попит: квартири класу «комфорт» за ціною нижче ринкового середнього. Після 2022 року адаптувала продуктову лінійку під покупців, що повертаються з-за кордону, та програми ДіяCity.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 1,8 млрд виручка 2024</span>
+              <span class="tag fin">~EBITDA 10–12% 2024</span>
+              <span class="tag fin">~D/E 0.7–0.9 2024</span>
+              <span class="tag fin">~+20% CAGR</span>
+            </div>
+            <div class="tags-row" style="margin-top:6px">
+              <span class="tag hl">10+ ЖК у портфелі</span>
+              <span class="tag hl">Київ — 4 активних майданчики</span>
+              <span class="tag est">~UAH 38 000–44 000/м² 2025</span>
+              <span class="tag">Клас «комфорт»</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Висока залежність від іпотечних програм держави (єОселя)</span>
+              <span class="risk-flag">Обмежена прозорість фінансової звітності</span>
+              <span class="risk-flag">Конкуренція з боку великих гравців у масовому сегменті</span>
+              <span class="risk-flag">D/E вище середнього — ризик рефінансування боргу</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Вторинний ринок; проєктне фінансування окремих ЖК</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 200K+</div></div>
+            <div class="entry-row"><div class="entry-key">Спосіб</div><div class="entry-val">Пряме звернення до відділу продажів; переговори з власниками</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">Регіональні банки · Family offices · Приватні інвестори</div></div>
+          </div>
+          <div class="verdict">Надійний гравець масового ринку Києва з помірним зростанням і прийнятним борговим навантаженням. Підходить для консервативного диверсифікатора портфеля нерухомості — найкраще як проєктне фінансування конкретного ЖК, а не корпоративна участь.</div>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="card-head">
+          <div><div class="card-title">Столиця Груп</div><div class="card-subtitle">Середній сегмент · Київ</div></div>
+          <div class="card-score-box"><div class="card-score-big score-B">62</div><div class="card-tier-lbl">Рівень 2 · Клас B</div></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 1,5 млрд виручка 2024</span>
+              <span class="tag fin">~+18% CAGR</span>
+            </div>
+            <div class="tags-row" style="margin-top:6px">
+              <span class="tag hl">8+ ЖК у портфелі</span>
+              <span class="tag hl">Частина "Великої трійки" Києва</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Вторинний ринок (купівля у існуючих акціонерів)</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 200K+</div></div>
+          </div>
+          <div class="verdict">Визнаний гравець київського ринку. Рекомендується як частина диверсифікованого портфелю столичної нерухомості.</div>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="card-head">
+          <div><div class="card-title">Alliance Novobud</div><div class="card-subtitle">Приміське житло · Київська обл. · з 2006 р.</div></div>
+          <div class="card-score-box"><div class="card-score-big score-B">60</div><div class="card-tier-lbl">Рівень 2 · Клас B</div></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~UAH 1,15 млрд виручка 2024</span>
+              <span class="tag fin">~+15% CAGR</span>
+            </div>
+            <div class="tags-row" style="margin-top:6px">
+              <span class="tag hl">Developer of the Year 2025 (IBUILD — 4-й рік поспіль)</span>
+              <span class="tag hl">100 угод єОселя до трав. 2025</span>
+              <span class="tag hl">Бровари — 10 000 родин</span>
+              <span class="tag">Київська область</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Проєктне фінансування; вторинний ринок</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 200K+</div></div>
+          </div>
+          <div class="verdict">Чотириразовий Developer of the Year — найбільш визнаний приміський девелопер України. Програма єОселя (пільгова іпотека) стала структурним каталізатором попиту. Ставка на масштабну забудову навколо Києва.</div>
+        </div>
+      </div>
+
+    </div><!-- /tier-2 cards -->
+
+    <!-- TIER 3 -->
+    <div class="tier-section-hdr">
+      <span class="tier-badge tier-3">Рівень 3</span>
+      <span>Венчурна ставка на відбудову — потенціал ×5–10</span>
+    </div>
+    <div class="cards-grid">
+
+      <!-- UNITFAB -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Unitfab</div>
+            <div class="card-subtitle">Модульне житло (стартап) · Київ · з 2019 р.</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-B">65</div>
+            <div class="card-tier-lbl">Рівень 3 · з бонусом +5</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Виробник модульних будинків з 2019 р. Після початку повномасштабного вторгнення розробив серію "House" спеціально для відновлення. Масштабується від котеджних комплексів до готельних будівель. IFC (International Finance Corporation) прямо називає модульні одиниці одним з пріоритетних рішень для EUR 4 млрд ринку інноваційного будівництва. Максимальний реконструкційний бонус +5.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~USD 3–8 млн виручка 2024</span>
+              <span class="tag fin">+100–200%/рік зростання</span>
+            </div>
+            <div class="tags-row" style="margin-top:6px">
+              <span class="tag hl">Серія "House" для ВПО</span>
+              <span class="tag hl">IFC-пріоритет: модульне житло</span>
+              <span class="tag">ВПО — держзамовлення</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Оцінка за вимірами (1–10)</div>
+            <div class="score-bars">
+              <div class="bar-row"><div class="bar-label">F — Фінанси</div><div class="bar-track"><div class="bar-fill bf-f" style="width:50%"></div></div><div class="bar-val">5</div></div>
+              <div class="bar-row"><div class="bar-label">P — Портфель</div><div class="bar-track"><div class="bar-fill bf-p" style="width:50%"></div></div><div class="bar-val">5</div></div>
+              <div class="bar-row"><div class="bar-label">G — Географія</div><div class="bar-track"><div class="bar-fill bf-g" style="width:80%"></div></div><div class="bar-val">8</div></div>
+              <div class="bar-row"><div class="bar-label">I — Інвест.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:80%"></div></div><div class="bar-val">8</div></div>
+              <div class="bar-row"><div class="bar-label">T — Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:70%"></div></div><div class="bar-val">7</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Ранній етап — обмежена фінансова історія</span>
+              <span class="risk-flag">Залежність від держзамовлень та донорів</span>
+              <span class="risk-flag">Масштабування потребує значного капіталу</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Конвертована позика; ангельський раунд / Серія A</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 200K – USD 2 млн</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">u.ventures · Vesna Capital · Реконструкційні гранти IFC</div></div>
+            <div class="entry-row"><div class="entry-key">Реконструкційний бонус</div><div class="entry-val">+5 балів (Захід +2 · МФО +2 · модульне +1)</div></div>
+          </div>
+          <div class="verdict">
+            Пряма ставка на відбудову з потенціалом ×5–10 при успішному масштабуванні на держзамовленнях. Для венчурної частини портфелю. Високий ризик — висока очікувана дохідність.
+          </div>
+        </div>
+      </div>
+
+      <!-- BUDMALL -->
+      <div class="company-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Budmall</div>
+            <div class="card-subtitle">SIP-панелі / ВПО-житло · Стартап</div>
+          </div>
+          <div class="card-score-box">
+            <div class="card-score-big score-C">55</div>
+            <div class="card-tier-lbl">Рівень 3 · з бонусом +3</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-section-title">Опис</div>
+            <p style="font-size:13px">Виробник SIP-панелей (структурних ізольованих панелей) та дерев'яних конструкцій для тимчасового і постійного житла ВПО (внутрішньо переміщених осіб). Два виробничих цехи, потужність — до 2 000 м² на місяць. Створений безпосередньо як відповідь на житлову кризу 2022 р.</p>
+          </div>
+          <div>
+            <div class="card-section-title">Ключові метрики</div>
+            <div class="tags-row">
+              <span class="tag fin">~USD 700K виручка 2024</span>
+              <span class="tag fin">+100%/рік потенціал зростання</span>
+            </div>
+            <div class="tags-row" style="margin-top:6px">
+              <span class="tag hl">2 000 м²/місяць потужність</span>
+              <span class="tag">SIP-панелі + деревообробка</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-section-title">Ризики</div>
+            <div class="risk-flags">
+              <span class="risk-flag">Дуже ранній етап — передстартапна фаза</span>
+              <span class="risk-flag">Конкуренція з міжнародними модульними постачальниками</span>
+            </div>
+          </div>
+          <div class="invest-box">
+            <div class="ib-title">Як інвестувати</div>
+            <div class="entry-row"><div class="entry-key">Тип входу</div><div class="entry-val">Конвертована позика; спільне інвестування через VC-фонд</div></div>
+            <div class="entry-row"><div class="entry-key">Мінімальний чек</div><div class="entry-val">USD 200K – USD 1 млн</div></div>
+            <div class="entry-row"><div class="entry-key">Партнери</div><div class="entry-val">u.ventures · Реконструкційні гранти USAID</div></div>
+          </div>
+          <div class="verdict">Надвисокий ризик з потенціалом ×3–5. Підходить лише для венчурної частини портфелю. Обов'язкова глибока перевірка (due diligence) перед інвестуванням.</div>
+        </div>
+      </div>
+
+    </div><!-- /tier-3 cards -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ STRATEGIES -->
+<div id="strategies" class="section">
+  <div class="container">
+    <div class="section-title">Інвестиційні стратегії</div>
+    <div class="section-desc">Шість способів входу — від консервативного боргового інструменту до венчурного equity.</div>
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="s-icon">🏦</div>
+        <div class="s-title">Прямий equity / стратегічне придбання</div>
+        <div class="s-desc">Купівля частки безпосередньо у компанії або через M&A-угоду. Найвища потенційна дохідність, найскладніший вхід.</div>
+        <div class="strategy-example">Цільові: Ковальська ІБГ, KAN Development, RIEL · Чек: USD 5–50 млн</div>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🤝</div>
+        <div class="s-title">Спільне інвестування через фонд</div>
+        <div class="s-desc">Синдикат через Dragon Capital Rebuild Ukraine Fund — диверсифікація, менший ризик, доступ до перевірених компаній.</div>
+        <div class="strategy-example">Dragon Capital Fund (перший раунд USD 105 млн, 2026) · Чек: USD 1–10 млн · Ціль: USD 250 млн</div>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🌍</div>
+        <div class="s-title">Co-invest з МФО</div>
+        <div class="s-desc">Спільне інвестування з EBRD або IFC — найнижчий ризик, державні гарантії, суворий відбір компаній.</div>
+        <div class="strategy-example">EBRD EUR 100 млн affordable housing · IFC Horizon Capital Fund · Чек: EUR 5+ млн</div>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🏗️</div>
+        <div class="s-title">Проєктне фінансування ЖК</div>
+        <div class="s-desc">Фінансування конкретного житлового комплексу під заставу нерухомості. Чітка прив'язка до активу.</div>
+        <div class="strategy-example">Інтергал-Буд, Кадорр Груп · Чек: USD 500K+ · Партнери: банки, family offices</div>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🚀</div>
+        <div class="s-title">Конвертована позика (стартап)</div>
+        <div class="s-desc">Борг з правом конвертації в equity при досягненні показників. Оптимально для ранніх стадій з невизначеною оцінкою.</div>
+        <div class="strategy-example">Unitfab, Budmall · Чек: USD 200K–USD 2 млн · Партнери: u.ventures, Vesna Capital</div>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🔄</div>
+        <div class="s-title">Вторинний ринок</div>
+        <div class="s-desc">Купівля частки у існуючих акціонерів. Швидший вхід, часто зі знижкою, якщо акціонер виходить через ліквідність.</div>
+        <div class="strategy-example">Столиця Груп, Будхаус Груп, Alliance Novobud · Чек: USD 200K+</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ RISKS -->
+<div id="risks" class="section">
+  <div class="container">
+    <div class="section-title">Ризики та можливості</div>
+    <div class="section-desc">Системний аналіз зовнішнього середовища для будівельних інвестицій в Україні.</div>
+    <div class="risks-grid">
+      <div class="risk-card">
+        <h3 style="color:var(--red)">⚠ Ключові ризики</h3>
+        <div class="risk-item"><div class="risk-dot rd-bad"></div><div>Тривалість воєнного конфлікту — невизначеність строків і масштабу відбудови</div></div>
+        <div class="risk-item"><div class="risk-dot rd-bad"></div><div>Ракетні удари по Києву та Одесі — пошкодження активів і зупинка будівництва</div></div>
+        <div class="risk-item"><div class="risk-dot rd-bad"></div><div>Волатильність курсу гривні — здорожчання імпортних матеріалів і обладнання</div></div>
+        <div class="risk-item"><div class="risk-dot rd-bad"></div><div>Обмежена публічна фінансова звітність — складний незалежний аудит компаній</div></div>
+        <div class="risk-item"><div class="risk-dot rd-bad"></div><div>Регуляторні зміни у сфері містобудування та прав власності під час воєнного стану</div></div>
+        <div class="risk-item"><div class="risk-dot rd-bad"></div><div>Дефіцит кваліфікованої робочої сили через мобілізацію та еміграцію</div></div>
+      </div>
+      <div class="risk-card">
+        <h3 style="color:var(--green)">✦ Ключові можливості</h3>
+        <div class="risk-item"><div class="risk-dot rd-good"></div><div>USD 500+ млрд потреба у відновленні — найбільший інфраструктурний ринок Європи на десятиліття вперед</div></div>
+        <div class="risk-item"><div class="risk-dot rd-good"></div><div>EUR 4 млрд потенціал IFC (International Finance Corporation) в інноваційному будівництві — модульні технології, 3D-друк, геополімери</div></div>
+        <div class="risk-item"><div class="risk-dot rd-good"></div><div>Євроінтеграція → єдині стандарти ESG (екол., соціал., корпорат. управління) → підвищення вартості активів</div></div>
+        <div class="risk-item"><div class="risk-dot rd-good"></div><div>EBRD EUR 100 млн affordable housing + Dragon Capital Fund USD 250 млн = активний капітал вже у 2026</div></div>
+        <div class="risk-item"><div class="risk-dot rd-good"></div><div>Львів як хаб міжнародної допомоги — мультиплікатор для компаній із заходу України</div></div>
+        <div class="risk-item"><div class="risk-dot rd-good"></div><div>4,5 млн ВПО (внутрішньо переміщених осіб) — структурний попит на доступне й модульне житло</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ PROGRAMS -->
+<div id="programs" class="section">
+  <div class="container">
+    <div class="section-title">Програми МФО та ключові фонди</div>
+    <div class="section-desc">МФО — міжнародні фінансові організації. Актуальні програми з активним фінансуванням 2025–2026.</div>
+    <div class="table-wrap">
+      <table class="prog-table">
+        <thead>
+          <tr>
+            <th>Організація</th>
+            <th>Програма</th>
+            <th>Обсяг</th>
+            <th>Фокус</th>
+            <th>Для кого</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EBRD</strong><br><span style="font-size:11px;color:var(--muted)">Європейський банк реконструкції та розвитку</span></td>
+            <td>Affordable Housing Initiative · Faza 1: 182 квартири в Київській обл.</td>
+            <td><span class="tag hl">EUR 100 млн · €7,1 млн перший транш 2025</span></td>
+            <td>Доступне орендне житло, EDGE-сертифікація, rent-to-own</td>
+            <td>Девелопери з прозорою звітністю та ESG-профілем · ВПО та вразливі групи</td>
+          </tr>
+          <tr>
+            <td><strong>IFC</strong><br><span style="font-size:11px;color:var(--muted)">Міжнародна фінансова корпорація</span></td>
+            <td>Innovative Construction Initiative</td>
+            <td><span class="tag hl">EUR 4 млрд потенціал</span></td>
+            <td>Модульне житло, геополімери, 3D-друк, SIP-панелі</td>
+            <td>Стартапи та SME у інноваційному будівництві</td>
+          </tr>
+          <tr>
+            <td><strong>IFC + EBRD + Norfund</strong></td>
+            <td>Dragon Capital Rebuild Ukraine Fund (co-invest)</td>
+            <td><span class="tag hl">USD 105 млн перший раунд січень 2026 · Ціль USD 250 млн</span></td>
+            <td>Будматеріали, агро, споживчий сектор, охорона здоров'я</td>
+            <td>Компанії з підтвердженою виручкою, чек USD 7–30 млн · IFC USD 25M + EBRD USD 25M</td>
+          </tr>
+          <tr>
+            <td><strong>IFC</strong></td>
+            <td>Horizon Capital Catalyst Fund (equity)</td>
+            <td><span class="tag hl">EUR 50 млн equity IFC</span></td>
+            <td>Критична інфраструктура, енергетика, будівництво, цифрові мережі</td>
+            <td>Private equity з фокусом на Україну та ЄС</td>
+          </tr>
+          <tr>
+            <td><strong>USAID</strong><br><span style="font-size:11px;color:var(--muted)">Агентство США з міжнародного розвитку</span></td>
+            <td>Ukraine Housing Recovery Program</td>
+            <td><span class="tag hl">~USD 200+ млн est</span></td>
+            <td>Відновлення пошкодженого житла, ВПО-розселення</td>
+            <td>Регіональні підрядники, модульні виробники</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <h4>Джерела та методологія</h4>
+    <div class="sources-grid">
+      <a href="https://prozorro.gov.ua" target="_blank">ProZorro — державні тендери та контракти</a>
+      <a href="https://opendatabot.ua" target="_blank">OpenDataBot — реєстр компаній, боргові реєстри</a>
+      <a href="https://smida.gov.ua" target="_blank">SMIDA — фінансова звітність публічних компаній</a>
+      <a href="https://youcontrol.com.ua" target="_blank">YouControl — аналіз підприємств</a>
+      <a href="https://inventure.com.ua/en" target="_blank">InVenture — рейтинг девелоперів 2025</a>
+      <a href="https://blog.mehbud.com.ua/en/other/ukraines-real-estate-market-analysis-2024-2025/" target="_blank">Mehbud — аналіз ринку 2024–2025</a>
+      <a href="https://www.ifc.org/en/insights-reports/2025/investment-opportunities-in-innovative-and-sustainable-construction-in-ukraine" target="_blank">IFC — Rebuilding Ukraine: Investment Opportunities 2025</a>
+      <a href="https://www.ebrd.com/home/news-and-events/news/2025/ebrd-launches--100-million-affordable-housing-initiative-in-ukra.html" target="_blank">EBRD — €100M Affordable Housing Initiative 2025</a>
+      <a href="https://dragon-capital.com/media/press-releases/rebuild-ukraine-fund-completes-first-close-and-launches-investment-operations-in-ukraine/" target="_blank">Dragon Capital — Rebuild Ukraine Fund (перший раунд залучення капіталу)</a>
+      <a href="https://www.ifc.org/en/pressroom/2026/ifc-backed-by-the-eu-and-france-invests-in-horizon-capital-fund-to-help-rebuild-uk" target="_blank">IFC — Horizon Capital Fund 2026</a>
+      <a href="https://ubn.news/ukraines-top-construction-companies-revenue-increased-by-41-last-year-while-profit-rose-by-60/" target="_blank">UBN — Виручка топ-10 будівельних компаній +41%</a>
+      <a href="https://markets.financialcontent.com/wral/article/bizwire-2025-12-24-ukraine-construction-industry-report-2025" target="_blank">Ukraine Construction Industry Report 2025 (ResearchAndMarkets)</a>
+      <a href="https://ukrstat.gov.ua" target="_blank">Держстат України — статистика будівельної галузі</a>
+      <a href="https://gmk.center/en/news/construction-works-performed-in-ukraine-in-2025-increased-by-12-y-y/" target="_blank">GMK Center — обсяг будівельних робіт 2025 (+12%)</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ JS (removed - static table) -->
+<script>
+// table is now static HTML
+const companies = [
+  { rank:1,  name:"RIEL",                    tier:1, tierLabel:"Рівень 1", category:"Житлове будівництво",      score:93,  f:8.5, p:8.5, g:10, i:9,  t:8,  arr:"~UAH 2,4 млрд 2024", growth:"+33,3%", risk:"Низький",  riskClass:"risk-low" },
+  { rank:2,  name:"Ковальська ІБГ",          tier:1, tierLabel:"Рівень 1", category:"Матеріали + Девелопмент", score:90,  f:9.5, p:8.5, g:7,  i:9,  t:10, arr:"~UAH 10,3 млрд 2024", growth:"+21,4%", risk:"Низький",  riskClass:"risk-low" },
+  { rank:3,  name:"KAN Development",         tier:1, tierLabel:"Рівень 1", category:"Преміум екосистеми",       score:86,  f:9,   p:8,   g:7,  i:9,  t:8,  arr:"~UAH 5,0 млрд 2024", growth:"+31,0%", risk:"Помірний", riskClass:"risk-medium" },
+  { rank:4,  name:"Інтергал-Буд",           tier:2, tierLabel:"Рівень 2", category:"Масове житло",             score:74,  f:10,  p:8,   g:5,  i:7,  t:7,  arr:"~UAH 5,7 млрд 2024", growth:"+35,5%", risk:"Помірний", riskClass:"risk-medium" },
+  { rank:5,  name:"Автомагістраль-Південь",  tier:2, tierLabel:"Рівень 2", category:"Інфраструктура / Дороги", score:72,  f:10,  p:7,   g:4,  i:7,  t:7,  arr:"UAH 10,2 млрд 2025",  growth:"13,2B '24 +60%", risk:"Середній", riskClass:"risk-medium" },
+  { rank:6,  name:"Кадорр Груп",            tier:2, tierLabel:"Рівень 2", category:"Регіональний девелопер",   score:67,  f:8,   p:7,   g:4,  i:7,  t:7,  arr:"~UAH 3,7 млрд 2024", growth:"+26,1%", risk:"Середній", riskClass:"risk-medium" },
+  { rank:7,  name:"Будхаус Груп",           tier:2, tierLabel:"Рівень 2", category:"Середній сегмент",         score:64,  f:7,   p:6,   g:5,  i:7,  t:7,  arr:"~UAH 1,8 млрд 2024",  growth:"~+20%",  risk:"Помірний", riskClass:"risk-medium" },
+  { rank:8,  name:"Столиця Груп",           tier:2, tierLabel:"Рівень 2", category:"Середній сегмент",         score:62,  f:7,   p:6,   g:5,  i:6,  t:7,  arr:"~UAH 1,5 млрд 2024",  growth:"~+18%",  risk:"Помірний", riskClass:"risk-medium" },
+  { rank:9,  name:"Alliance Novobud",       tier:2, tierLabel:"Рівень 2", category:"Приміське житло",          score:60,  f:6,   p:6,   g:5,  i:6,  t:7,  arr:"~UAH 1,15 млрд 2024",  growth:"~+15%",  risk:"Помірний", riskClass:"risk-medium" },
+  { rank:10, name:"Unitfab",               tier:3, tierLabel:"Рівень 3", category:"Модульне житло",            score:65,  f:5,   p:5,   g:8,  i:8,  t:7,  arr:"~USD 3–8 млн 2024",   growth:"+100–200%/рік",risk:"Високий", riskClass:"risk-high" },
+  { rank:11, name:"Budmall",               tier:3, tierLabel:"Рівень 3", category:"SIP-панелі / ВПО-житло",   score:55,  f:4,   p:4,   g:7,  i:7,  t:6,  arr:"~USD 700K 2024",      growth:"+100%/рік",  risk:"Високий", riskClass:"risk-high" },
+];
+
+function scoreClass(s){ return s>=80?'score-A':s>=60?'score-B':'score-C'; }
+function tierClass(t){ return t===1?'tier-1':t===2?'tier-2':'tier-3'; }
+
+let sortCol = 'score', sortDir = -1;
+
+function renderTable(data){
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = data.map((c,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${c.name}</strong></td>
+      <td><span class="tier-badge ${tierClass(c.tier)}">${c.tierLabel}</span></td>
+      <td style="color:var(--muted);font-size:12px">${c.category}</td>
+      <td><span class="score-num ${scoreClass(c.score)}">${c.score}</span></td>
+      <td>${c.f}</td><td>${c.p}</td><td>${c.g}</td><td>${c.i}</td><td>${c.t}</td>
+      <td><span class="tag ${c.arr.includes('est')||c.arr.includes('~')?'est':'hl'}">${c.arr}</span></td>
+      <td style="font-weight:600">${c.growth}</td>
+      <td><span class="risk-badge ${c.riskClass}">${c.risk}</span></td>
+    </tr>`).join('');
+}
+
+// no dynamic rendering needed
+</script>
+</body>
+</html>

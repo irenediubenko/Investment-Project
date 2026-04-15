@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Інвестиційні можливості в HR & Recruitment — Україна 2025–2026</title>
+  <style>
+    :root {
+      --bg:      #f6f8fa;
+      --bg2:     #ffffff;
+      --bg3:     #eaeef2;
+      --border:  #d0d7de;
+      --text:    #1f2328;
+      --muted:   #57606a;
+      --blue:    #005bbb;
+      --blue-lt: #e8f0fb;
+      --yellow:  #ffd700;
+      --yellow-lt:#fffbe6;
+      --green:   #1a7f37;
+      --orange:  #9a6700;
+      --red:     #cf222e;
+      --shadow:  0 1px 4px rgba(0,0,0,0.08);
+      --radius:  8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, var(--blue) 0%, #003d82 100%);
+      color: white; padding: 48px 32px 40px; position: relative; overflow: hidden;
+    }
+    .header::after {
+      content: ''; position: absolute; top: 0; right: 0; width: 360px; height: 100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,215,0,0.10));
+      pointer-events: none;
+    }
+    .header-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+    .header-badge {
+      display: inline-block; background: var(--yellow); color: var(--blue);
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 12px; border-radius: 20px; margin-bottom: 14px;
+    }
+    .header h1 { font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    .header p  { font-size: 14px; opacity: 0.85; max-width: 600px; margin-bottom: 28px; }
+    .header-stats { display: flex; flex-wrap: wrap; gap: 28px; }
+    .hstat .val { font-size: 22px; font-weight: 800; color: var(--yellow); display: block; line-height: 1.1; }
+    .hstat .lbl { font-size: 11px; opacity: 0.72; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    /* ── STATS BAR ── */
+    .stats-bar { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+    .stat-item { flex: 1; min-width: 150px; background: var(--bg2); padding: 18px 22px; text-align: center; }
+    .stat-item .val { font-size: 22px; font-weight: 700; color: var(--blue); display: block; }
+    .stat-item .lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* ── NAV ── */
+    .sticky-nav { position: sticky; top: 0; z-index: 100; background: var(--bg2); border-bottom: 2px solid var(--blue); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .nav-inner  { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; overflow-x: auto; }
+    .nav-link   { padding: 12px 16px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; border-bottom: 3px solid transparent; transition: all .15s; }
+    .nav-link:hover { color: var(--blue); border-color: var(--blue); background: var(--blue-lt); text-decoration: none; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 36px 0; border-bottom: 1px solid var(--border); }
+    .section-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .section-title .icon { font-size: 20px; }
+    .section-desc { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+
+    /* ── MARKET CARDS ── */
+    .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .market-card { background: var(--bg2); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: var(--radius); padding: 18px 16px; }
+    .market-card .val  { font-size: 22px; font-weight: 700; color: var(--blue); line-height: 1.1; }
+    .market-card .lbl  { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .market-card .trend{ font-size: 11px; color: var(--green); font-weight: 600; margin-top: 5px; }
+
+    /* ── SCORING ── */
+    .scoring-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .scoring-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .scoring-card .dim-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .scoring-card .dim-pts  { font-size: 20px; font-weight: 700; color: var(--blue); }
+    .scoring-card .dim-desc { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .formula-box { background: var(--blue-lt); border-radius: var(--radius); padding: 12px 16px; font-family: monospace; font-size: 12px; color: var(--blue); margin-bottom: 18px; }
+
+    /* ── SUMMARY TABLE ── */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+    .summary-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    .summary-table thead tr { background: var(--bg3); }
+    .summary-table th { padding: 11px 14px; text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; cursor: pointer; user-select: none; }
+    .summary-table th:hover { background: #d8dde4; }
+    .summary-table td { padding: 11px 14px; border-top: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+    .summary-table tr:hover td { background: rgba(9,105,218,0.04); }
+    .score-num { font-size: 18px; font-weight: 800; }
+    .score-A { color: var(--green); }
+    .score-B { color: var(--blue); }
+    .score-C { color: var(--orange); }
+
+    /* ── TIER / RISK BADGES ── */
+    .tier-badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+    .tier-1 { background: rgba(26,127,55,.12);  color: #1a7f37; border: 1px solid rgba(26,127,55,.3); }
+    .tier-2 { background: rgba(0,91,187,.12);   color: var(--blue); border: 1px solid rgba(0,91,187,.3); }
+    .tier-3 { background: rgba(154,103,0,.12);  color: var(--orange); border: 1px solid rgba(154,103,0,.3); }
+    .risk-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .risk-low    { background: rgba(26,127,55,.1);  color: var(--green); }
+    .risk-medium { background: rgba(154,103,0,.1);  color: var(--orange); }
+    .risk-high   { background: rgba(207,34,46,.1);  color: var(--red); }
+
+    /* ── COMPANY CARDS ── */
+    .tier-header { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+    .tier-header h3 { font-size: 16px; font-weight: 700; }
+    .tier-count { background: var(--bg3); color: var(--muted); font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 16px; }
+    .company-card { background: var(--bg2); border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: var(--radius); overflow: hidden; }
+    .company-card:hover { border-color: rgba(0,91,187,.45); }
+
+    .card-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-title    { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .card-subtitle { font-size: 12px; color: var(--muted); }
+    .card-score-box { text-align: center; flex-shrink: 0; }
+    .card-score-big { font-size: 30px; font-weight: 800; line-height: 1; }
+    .card-tier-lbl  { font-size: 11px; font-weight: 600; margin-top: 2px; }
+
+    .card-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .card-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 6px; }
+
+    .card-desc { font-size: 13px; line-height: 1.6; color: var(--text); }
+    .tags-row  { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); }
+    .tag.hl { background: var(--blue-lt); border-color: rgba(0,91,187,.25); color: var(--blue); }
+    .tag.est { background: var(--yellow-lt); border-color: rgba(154,103,0,.2); color: var(--orange); font-style: italic; }
+
+    /* score bars */
+    .bars { display: flex; flex-direction: column; gap: 6px; }
+    .bar-row   { display: flex; align-items: center; gap: 8px; }
+    .bar-label { font-size: 11px; color: var(--muted); width: 130px; flex-shrink: 0; }
+    .bar-track { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+    .bar-fill  { height: 100%; border-radius: 3px; }
+    .bf-r { background: linear-gradient(90deg,#005bbb,#4493f8); }
+    .bf-m { background: linear-gradient(90deg,#1a7f37,#2da44e); }
+    .bf-i { background: linear-gradient(90deg,#6639ba,#8250df); }
+    .bf-t { background: linear-gradient(90deg,#0a7480,#1b8f9a); }
+    .bar-val { font-size: 11px; color: var(--muted); width: 32px; text-align: right; flex-shrink: 0; }
+
+    /* risk flags */
+    .risk-flags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .risk-flag { font-size: 11px; background: rgba(154,103,0,.07); border: 1px solid rgba(154,103,0,.2); color: var(--orange); padding: 2px 8px; border-radius: 4px; }
+
+    /* invest entry box */
+    .invest-box { background: var(--bg3); border-radius: var(--radius); padding: 12px 14px; border-left: 3px solid var(--blue); }
+    .invest-box-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 8px; }
+    .entry-row { display: flex; gap: 8px; margin-bottom: 5px; font-size: 12px; }
+    .entry-row:last-child { margin-bottom: 0; }
+    .entry-key { color: var(--muted); min-width: 120px; flex-shrink: 0; font-weight: 500; }
+    .entry-val { color: var(--text); font-weight: 600; }
+
+    /* verdict */
+    .verdict { background: rgba(0,91,187,.05); border: 1px solid rgba(0,91,187,.15); border-radius: var(--radius); padding: 10px 13px; font-size: 13px; color: var(--text); line-height: 1.6; }
+
+    /* ── STRATEGY ── */
+    .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .strategy-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .strategy-icon  { font-size: 22px; margin-bottom: 8px; }
+    .strategy-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .strategy-desc  { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .strategy-examples { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .strategy-example { font-size: 11px; background: var(--bg); border-radius: 4px; padding: 4px 8px; color: var(--muted); }
+
+    /* ── RISKS ── */
+    .risks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 680px) { .risks-grid { grid-template-columns: 1fr; } }
+    .risk-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .risk-card-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .risk-item { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 10px; font-size: 13px; }
+    .risk-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .rd-bad { background: var(--red); }
+    .rd-good{ background: var(--green); }
+
+    /* ── PROGRAMS TABLE ── */
+    .prog-table { width: 100%; border-collapse: collapse; }
+    .prog-table th { background: var(--bg3); padding: 9px 13px; text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); }
+    .prog-table td { padding: 9px 13px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+    .prog-table tr:last-child td { border-bottom: none; }
+
+    /* ── FOOTER ── */
+
+    @media (max-width: 640px) {
+      .header h1 { font-size: 20px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .scoring-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; break-inside: avoid; page-break-inside: avoid; }
+      html, body { height: auto; overflow: visible; }
+      @page { margin: 1cm; size: auto; }
+      body { background: #fff; font-size: 12px; }
+
+      .sticky-nav { display: none; }
+
+      .header { padding: 28px 24px 24px; break-inside: avoid; }
+      .header h1 { font-size: 20px; }
+      .stats-bar { break-inside: avoid; }
+
+      .section { border-bottom: 1px solid #d0d7de; padding: 20px 0; break-before: auto; }
+      .section-title { font-size: 15px; }
+
+      .market-grid { grid-template-columns: repeat(3, 1fr); }
+      .scoring-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .table-wrap { overflow: visible; border: 1px solid #d0d7de; }
+      .summary-table { min-width: 0; width: 100%; font-size: 11px; }
+      .summary-table th, .summary-table td { padding: 6px 8px; }
+
+      .cards-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .company-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #d0d7de; border-top-width: 4px; }
+
+      .tier-header { break-after: avoid; page-break-after: avoid; margin-top: 20px; }
+
+      .strategy-grid { grid-template-columns: repeat(2, 1fr); }
+      .strategy-card { break-inside: avoid; page-break-inside: avoid; }
+
+      .risks-grid { grid-template-columns: 1fr 1fr; }
+      .risk-card { break-inside: avoid; page-break-inside: avoid; }
+
+      .invest-box { break-inside: avoid; page-break-inside: avoid; }
+      .verdict { break-inside: avoid; page-break-inside: avoid; }
+
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">Інвестиційний звіт · 2025–2026</div>
+    <h1>Найкращі інвестиційні можливості<br>в HR та Recruitment — Україна</h1>
+    <p>Комплексний аналіз 12 компаній: від лідерів ринку до технологічних стартапів.<br>Актуальні дані, фінансові метрики та способи інвестування.</p>
+    <div class="header-stats">
+      <div class="hstat"><span class="val">$40M+</span><span class="lbl">Обсяг ринку рекрутингу</span></div>
+      <div class="hstat"><span class="val">+25%</span><span class="lbl">Прогноз зростання 2025</span></div>
+      <div class="hstat"><span class="val">305K+</span><span class="lbl">IT-спеціалістів в Україні</span></div>
+      <div class="hstat"><span class="val">12</span><span class="lbl">Компаній у рейтингу</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="val">$7.85 млрд</span><span class="lbl">IT-ринок України 2025</span></div>
+  <div class="stat-item"><span class="val">+38%</span><span class="lbl">Зростання міжнар. найму YoY</span></div>
+  <div class="stat-item"><span class="val">$7.64M</span><span class="lbl">Остання M&A угода (Work.ua)</span></div>
+  <div class="stat-item"><span class="val">63</span><span class="lbl">M&A угоди >$5M у 2025</span></div>
+  <div class="stat-item"><span class="val">40–70%</span><span class="lbl">Цінова перевага vs ЄС/США</span></div>
+</div>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a class="nav-link" href="#market">Ринок</a>
+    <a class="nav-link" href="#scoring">Методологія</a>
+    <a class="nav-link" href="#ranking">Рейтинг</a>
+    <a class="nav-link" href="#profiles">Профілі</a>
+    <a class="nav-link" href="#programs">Фонди</a>
+    <a class="nav-link" href="#strategies">Стратегії</a>
+    <a class="nav-link" href="#risks">Ризики</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ── MARKET ── -->
+<div class="section" id="market">
+  <div class="section-title"><span class="icon">📊</span>Огляд ринку</div>
+  <div class="section-desc">Ключові показники українського HR та IT-ринку станом на 2025–2026 рр.</div>
+  <div class="market-grid">
+    <div class="market-card"><div class="val">$7.85 млрд</div><div class="lbl">Обсяг IT-ринку України 2025</div><div class="trend">▲ 3.2% ВВП</div></div>
+    <div class="market-card"><div class="val">$40M+</div><div class="lbl">Ринок рекрутингових послуг</div><div class="trend">▲ 15–25% прогноз 2025</div></div>
+    <div class="market-card"><div class="val">+38%</div><div class="lbl">Зростання міжнародного найму</div><div class="trend">▲ YoY 2025</div></div>
+    <div class="market-card"><div class="val">63</div><div class="lbl">M&A угоди понад $5M у 2025</div><div class="trend">▲ +26% YoY</div></div>
+    <div class="market-card"><div class="val">$1.2 млрд</div><div class="lbl">Загальна вартість M&A 2025</div><div class="trend">▲ +17% YoY</div></div>
+    <div class="market-card"><div class="val">2,243</div><div class="lbl">Активних IT-компаній</div><div class="trend">▲ +2.9% YoY</div></div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;font-size:13px;line-height:1.7;color:var(--muted);">
+    <strong style="color:var(--text)">Чому Україна?</strong> Україна — один з найбільших постачальників IT-талантів у Європі (305 000+ спеціалістів). Заробітні плати розробників становлять $15 000–$40 000 на рік проти $80 000+ у Кремнієвій долині — різниця 40–70%. Ринок рекрутингу консолідується: Grupa Pracuj у травні 2025 збільшила частки в Work.ua (до 52.7%) та Robota.ua (до 76.7%), сплативши $7.64M. HR-tech стартапи отримують зростаючий венчурний інтерес: PeopleForce залучила $5.38M Pre-Series A у квітні 2025. Реконструкція після війни, допомога ЄС ($55 млрд у 2025) та євроінтеграція стимулюють попит на кваліфікованих рекрутерів та HR-платформи.
+  </div>
+</div>
+
+<!-- ── SCORING ── -->
+<div class="section" id="scoring">
+  <div class="section-title"><span class="icon">📐</span>Методологія скорингу</div>
+  <div class="section-desc">Кожна компанія оцінюється за 5 вимірами (шкала 1–10). Ваги у сумі = 100%. Діапазон фінального балу: 10–100.</div>
+  <div class="formula-box">Бал = (0.25 × Зростання + 0.25 × Ринкова_позиція + 0.25 × Інвест_привабливість + 0.15 × Команда + 0.10 × Глобальний_охват) × 10</div>
+  <div class="scoring-grid">
+    <div class="scoring-card"><div class="dim-name">📈 Зростання доходів</div><div class="dim-pts">25%</div><div class="dim-desc">Темп зростання ARR/виручки рік-до-року, динаміка залучення нових клієнтів</div></div>
+    <div class="scoring-card"><div class="dim-name">🏆 Ринкова позиція</div><div class="dim-pts">25%</div><div class="dim-desc">Частка ринку, впізнаваність бренду, утримання клієнтів</div></div>
+    <div class="scoring-card"><div class="dim-name">💰 Інвест. привабливість</div><div class="dim-pts">25%</div><div class="dim-desc">Якість інвесторів, обсяги залучення, потенціал виходу (exit)</div></div>
+    <div class="scoring-card"><div class="dim-name">👥 Команда та засновники</div><div class="dim-pts">15%</div><div class="dim-desc">Досвід засновників, розмір команди, ключові найми</div></div>
+    <div class="scoring-card"><div class="dim-name">🌍 Глобальний охват</div><div class="dim-pts">10%</div><div class="dim-desc">Міжнародна клієнтська база, транскордонні можливості</div></div>
+  </div>
+  <div class="table-wrap">
+    <table class="prog-table">
+      <thead><tr><th>Рівень</th><th>Бал</th><th>Сигнал</th><th>Опис</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tier-badge tier-1">Рівень 1</span></td><td>75–100</td><td>🟢 Пріоритет</td><td>Сильна позиція за всіма вимірами; рекомендовано до першочергового розгляду</td></tr>
+        <tr><td><span class="tier-badge tier-2">Рівень 2</span></td><td>55–74</td><td>🔵 Перспективний</td><td>Хороше співвідношення ризик/дохідність; потрібен due diligence</td></tr>
+        <tr><td><span class="tier-badge tier-3">Рівень 3</span></td><td>&lt;55</td><td>🟡 Нішевий</td><td>Цікавий потенціал у вузькій ніші; вищий ризик, менший масштаб</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── RANKING ── -->
+<div class="section" id="ranking">
+  <div class="section-title"><span class="icon">📋</span>Зведений рейтинг компаній</div>
+
+  <div class="table-wrap">
+    <table class="summary-table" id="rankTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">#</th>
+          <th onclick="sortTable(1)">Компанія</th>
+          <th onclick="sortTable(2)">Тип</th>
+          <th onclick="sortTable(3)">Зрост. ↕</th>
+          <th onclick="sortTable(4)">Ринок ↕</th>
+          <th onclick="sortTable(5)">Інвест. ↕</th>
+          <th onclick="sortTable(6)">Команда ↕</th>
+          <th onclick="sortTable(7)">Глобал. ↕</th>
+          <th onclick="sortTable(8)">Бал ↕</th>
+          <th>Рівень</th>
+          <th>Ризик</th>
+        </tr>
+      </thead>
+      <tbody id="rankBody">
+        <tr><td style="color:var(--muted);font-weight:600">1</td><td style="font-weight:600">PeopleForce</td><td style="font-size:12px;color:var(--muted)">HR-tech SaaS</td><td><span class="score-A">9/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-A">9/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-A" style="font-size:18px;font-weight:800">82</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:82%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-1">Рівень 1</span></td><td><span class="risk-badge risk-low">🟢 Низький</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">2</td><td style="font-weight:600">Jooble</td><td style="font-size:12px;color:var(--muted)">Job Aggregator</td><td><span class="score-A">8/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-A">9/10</span></td><td><span class="score-A">9/10</span></td><td><span class="score-A" style="font-size:18px;font-weight:800">80</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:80%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-1">Рівень 1</span></td><td><span class="risk-badge risk-low">🟢 Низький</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">3</td><td style="font-weight:600">Work.ua</td><td style="font-size:12px;color:var(--muted)">Job Board</td><td><span class="score-B">7/10</span></td><td><span class="score-A">9/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-A" style="font-size:18px;font-weight:800">77</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:77%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-1">Рівень 1</span></td><td><span class="risk-badge risk-low">🟢 Низький</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">4</td><td style="font-weight:600">Robota.ua</td><td style="font-size:12px;color:var(--muted)">Job Board</td><td><span class="score-B">6/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-A" style="font-size:18px;font-weight:800">77</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:77%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-1">Рівень 1</span></td><td><span class="risk-badge risk-low">🟢 Низький</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">5</td><td style="font-weight:600">Hurma System</td><td style="font-size:12px;color:var(--muted)">HRM / ATS SaaS</td><td><span class="score-B">7/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-B" style="font-size:18px;font-weight:800">63</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:63%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-2">Рівень 2</span></td><td><span class="risk-badge risk-medium">🟡 Середній</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">6</td><td style="font-weight:600">CleverStaff</td><td style="font-size:12px;color:var(--muted)">ATS / Recruit CRM</td><td><span class="score-B">5/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-B" style="font-size:18px;font-weight:800">58</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:58%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-2">Рівень 2</span></td><td><span class="risk-badge risk-medium">🟡 Середній</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">7</td><td style="font-weight:600">Indigo</td><td style="font-size:12px;color:var(--muted)">IT Recruitment</td><td><span class="score-B">5/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B">4/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-B" style="font-size:18px;font-weight:800">56</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:56%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-2">Рівень 2</span></td><td><span class="risk-badge risk-medium">🟡 Середній</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">8</td><td style="font-weight:600">Skillers</td><td style="font-size:12px;color:var(--muted)">IT Recruitment</td><td><span class="score-B">5/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B">4/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B" style="font-size:18px;font-weight:800">56</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:56%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-2">Рівень 2</span></td><td><span class="risk-badge risk-medium">🟡 Середній</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">9</td><td style="font-weight:600">ArceMa Ukraine</td><td style="font-size:12px;color:var(--muted)">Cross-Border Staff.</td><td><span class="score-B">5/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-B">4/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-B" style="font-size:18px;font-weight:800">52</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:52%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-2">Рівень 2</span></td><td><span class="risk-badge risk-medium">🟡 Середній</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">10</td><td style="font-weight:600">Remote Recruit</td><td style="font-size:12px;color:var(--muted)">AI Video Hiring</td><td><span class="score-B">6/10</span></td><td><span class="score-B">4/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-A">8/10</span></td><td><span class="score-C" style="font-size:18px;font-weight:800">53</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:53%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-3">Рівень 3</span></td><td><span class="risk-badge risk-high">🔴 Високий</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">11</td><td style="font-weight:600">Alcor</td><td style="font-size:12px;color:var(--muted)">EOR + IT Recruit.</td><td><span class="score-B">5/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-B">4/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-C" style="font-size:18px;font-weight:800">51</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:51%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-3">Рівень 3</span></td><td><span class="risk-badge risk-medium">🟡 Середній</span></td></tr>
+        <tr><td style="color:var(--muted);font-weight:600">12</td><td style="font-weight:600">StaffingPartner</td><td style="font-size:12px;color:var(--muted)">IT Staffing / RPO</td><td><span class="score-B">5/10</span></td><td><span class="score-B">5/10</span></td><td><span class="score-B">4/10</span></td><td><span class="score-B">6/10</span></td><td><span class="score-B">7/10</span></td><td><span class="score-C" style="font-size:18px;font-weight:800">51</span><div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px"><div style="height:100%;width:51%;background:var(--blue);border-radius:2px"></div></div></td><td><span class="tier-badge tier-3">Рівень 3</span></td><td><span class="risk-badge risk-medium">🟡 Середній</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── PROFILES ── -->
+<div class="section" id="profiles">
+  <div class="section-title"><span class="icon">🏢</span>Детальні профілі компаній</div>
+  <div class="section-desc">12 інвестиційних можливостей, згруповані за рівнями пріоритету.</div>
+
+  <!-- TIER 1 -->
+  <div class="tier-header">
+    <h3>🥇 Рівень 1 — Найвищий пріоритет</h3>
+    <span class="tier-count">4 компанії</span>
+  </div>
+  <div class="cards-grid">
+
+    <!-- PeopleForce -->
+    <div class="company-card" style="border-top-color:#1a7f37">
+      <div class="card-head">
+        <div>
+          <div class="card-title">PeopleForce</div>
+          <div class="card-subtitle">HR-tech SaaS · засновано 2019 · <span class="tier-badge tier-1">Рівень 1</span> &nbsp;<span class="risk-badge risk-low">🟢 Низький ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-A">82</div>
+          <div class="card-tier-lbl" style="color:var(--green)">Пріоритет</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Комплексна платформа автоматизації HR: найм, адаптацію персоналу, відпустки, KPI, аналітика. Засновник — Андрій Сетнік. Активне розширення в Польщу та Латинську Америку при підтримці Pracuj Ventures.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">$5.38M Pre-Series A (квіт. 2025)</span>
+            <span class="tag hl">$7.38M залучено сукупно</span>
+            <span class="tag hl">+80% зростання ARR (12 міс.)</span>
+            <span class="tag est">~$2–3M ARR (оцінка 2025)</span>
+            <span class="tag hl">1,300+ клієнтів · 30+ країн</span>
+            <span class="tag hl">100K+ активних користувачів</span>
+            <span class="tag">118 співробітників</span>
+            <span class="tag">Інвестори: Pracuj Ventures, u.ventures, Dnipro VC</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:90%"></div></div><div class="bar-val">9/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:90%"></div></div><div class="bar-val">9/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags">
+            <span class="risk-flag">⚠ Ранній етап масштабування</span>
+            <span class="risk-flag">⚠ Конкуренція з Bamboo HR, Personio</span>
+          </div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Пряма участь у раунді / спільне інвестування</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$100K–$1M (Pre-Series A / Series A у 2026)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Через Pracuj Ventures або напряму (LinkedIn / TechUkraine.org)</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">Спільне інвестування через u.ventures або Dnipro VC (учасники раунду)</span></div>
+          </div>
+        </div>
+        <div class="verdict">Series A очікується у 2026. Найвища траєкторія зростання серед усіх HR-tech активів України. Пріоритетна можливість для венчурних інвесторів з фокусом на SaaS-ринки Центральної та Східної Європи.</div>
+      </div>
+    </div>
+
+    <!-- Jooble -->
+    <div class="company-card" style="border-top-color:#005bbb">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Jooble</div>
+          <div class="card-subtitle">Job Search Engine · засновано 2006 · <span class="tier-badge tier-1">Рівень 1</span> &nbsp;<span class="risk-badge risk-low">🟢 Низький ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-A">80</div>
+          <div class="card-tier-lbl" style="color:var(--green)">Пріоритет</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Глобальний агрегатор вакансій із 140 000+ джерел у 69 країнах. Засновники — Роман Прокоф'єв та Євген Собакарьов. Прибутковий, органічне зростання. Новий член Endeavor у 2025.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag est">~$24M прогнозна виручка 2025</span>
+            <span class="tag hl">$18.8M виручка 2024 (+29% YoY)</span>
+            <span class="tag hl">90M+ місячних відвідувачів</span>
+            <span class="tag hl">69 країн присутності</span>
+            <span class="tag">Member of Endeavor (2025)</span>
+            <span class="tag">Horizon Capital — мінор. акціонер</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:90%"></div></div><div class="bar-val">9/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:90%"></div></div><div class="bar-val">9/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags">
+            <span class="risk-flag">⚠ Компанія не шукає зовнішнього капіталу активно</span>
+            <span class="risk-flag">⚠ Вхід лише через вторинний ринок</span>
+          </div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Вторинний ринок (secondary) — купівля частки у засновників або Horizon Capital</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$1M+ (інституційний формат)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Переговори через Horizon Capital (horizon.capital)</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">M&A через KPMG Ukraine або Dentons (з огляду на Endeavor-членство — можливий стратегічний продаж)</span></div>
+          </div>
+        </div>
+        <div class="verdict">Самодостатня прибуткова компанія з глобальним масштабом. Членство в Endeavor (2025) сигналізує про підготовку до стратегічного виходу або IPO. Рекомендовано для інвесторів на вторинному ринку.</div>
+      </div>
+    </div>
+
+    <!-- Work.ua -->
+    <div class="company-card" style="border-top-color:#1a7f37">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Work.ua</div>
+          <div class="card-subtitle">Job Board · лідер ринку · <span class="tier-badge tier-1">Рівень 1</span> &nbsp;<span class="risk-badge risk-low">🟢 Низький ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-A">77</div>
+          <div class="card-tier-lbl" style="color:var(--green)">Пріоритет</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Найпопулярніший сайт з пошуку роботи в Україні за трафіком. У травні 2025 Grupa Pracuj збільшила частку до 52.7%, ставши мажоритарним власником (угода $7.64M після виходу засновника Андрія Боровика).</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">#1 Job Board в Україні (трафік)</span>
+            <span class="tag hl">Grupa Pracuj — 52.7% (трав. 2025)</span>
+            <span class="tag est">Угода $7.64M → оцінка ~$14.5M (implied)</span>
+            <span class="tag est">~$8–12M оцінка виручки 2025</span>
+            <span class="tag">Dentons — юр. радник угоди</span>
+            <span class="tag">Оцінка 2025: ~$40–50M (розрахунок на основі котирувань GPW)</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:90%"></div></div><div class="bar-val">9/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags">
+            <span class="risk-flag">⚠ Мажоритарний контроль у Grupa Pracuj — обмежений вхід</span>
+            <span class="risk-flag">⚠ Концентрація ринку знижує незалежність</span>
+          </div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Акції Grupa Pracuj (GPW: PRC) — непряма експозиція</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">Від ~$100 (ринковий лот на Варшавській біржі)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Купівля акцій PRC через будь-якого брокера з доступом до GPW</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">Купівля міноритарного пакету від засновників через Dentons Ukraine</span></div>
+          </div>
+        </div>
+        <div class="verdict">Найпростіша ліквідна точка входу в ринок job board України — через публічні акції Grupa Pracuj. Непряма, але доступна та захищена структура.</div>
+      </div>
+    </div>
+
+    <!-- Robota.ua -->
+    <div class="company-card" style="border-top-color:#6639ba">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Robota.ua</div>
+          <div class="card-subtitle">Job Board · #2 в Україні · <span class="tier-badge tier-1">Рівень 1</span> &nbsp;<span class="risk-badge risk-low">🟢 Низький ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-A">77</div>
+          <div class="card-tier-lbl" style="color:var(--green)">Пріоритет</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Друга за популярністю платформа з пошуку роботи в Україні. Grupa Pracuj збільшила частку до 76.7% у 2025. Активно скорочує цінову різницю з Work.ua, посилюючи конкуренцію на ринку.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">#2 Job Board в Україні</span>
+            <span class="tag hl">Grupa Pracuj — 76.7% (контрольний пакет)</span>
+            <span class="tag est">~$6–9M оцінка виручки 2025</span>
+            <span class="tag est">Вільний float: ~23.3%</span>
+            <span class="tag">Цінова конкуренція з Work.ua 2025</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags">
+            <span class="risk-flag">⚠ Лише ~23.3% у вільному обігу</span>
+            <span class="risk-flag">⚠ Залежність від стратегії Grupa Pracuj</span>
+          </div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Акції Grupa Pracuj (GPW: PRC) — основний шлях</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">Від ~$100 (ринковий лот на GPW)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Купівля акцій PRC через брокера з доступом до Варшавської біржі</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">Купівля міноритарного пакету (~23.3%) через юридичних радників</span></div>
+          </div>
+        </div>
+        <div class="verdict">Разом з Work.ua формують дуополію job board ринку України. Обидва активи найдоступніші через Grupa Pracuj на Варшавській біржі — найпростіший ліквідний спосіб інвестувати.</div>
+      </div>
+    </div>
+
+  </div><!-- /tier 1 grid -->
+
+  <!-- TIER 2 -->
+  <div class="tier-header">
+    <h3>🥈 Рівень 2 — Стабільний бізнес</h3>
+    <span class="tier-count">5 компаній</span>
+  </div>
+  <div class="cards-grid">
+
+    <!-- Hurma -->
+    <div class="company-card" style="border-top-color:#2980b9">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Hurma System</div>
+          <div class="card-subtitle">HR Automation SaaS · засновано 2018 · <span class="tier-badge tier-2">Рівень 2</span> &nbsp;<span class="risk-badge risk-medium">🟡 Середній ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-B">63</div>
+          <div class="card-tier-lbl" style="color:var(--blue)">Перспективний</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Платформа автоматизації HR і рекрутингу: управління OKR, оцінка співробітників, автоматизація рутини. Фінансується Pragmatech Ventures. Планує міжнародне розширення.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">500+ компаній-клієнтів</span>
+            <span class="tag hl">60,000+ активних користувачів</span>
+            <span class="tag est">~$1–2M ARR (оцінка 2025)</span>
+            <span class="tag">Pragmatech Ventures — лід-інвестор</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+            <span class="tag">Series A (очікується 2025–2026)</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags"><span class="risk-flag">⚠ Конкуренція з PeopleForce на тому ж ринку</span><span class="risk-flag">⚠ Обмежені публічні фінансові дані</span></div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Спільне інвестування з Pragmatech Ventures у майбутніх раундах</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$100K–$1M (Series A у 2025–2026)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Через pragmatech.vc або напряму — hurma.work</span></div>
+            <div class="entry-row"><span class="entry-key">Захист:</span><span class="entry-val">Pragmatech-backing зменшує ризик; доцільно виходити на контакт зараз</span></div>
+          </div>
+        </div>
+        <div class="verdict">Перевірена клієнтська база, підтримка інституційного венчурного капіталу. Виправданий вхід на рівні Series A у парі з Pragmatech Ventures для зменшення ризику.</div>
+      </div>
+    </div>
+
+    <!-- CleverStaff -->
+    <div class="company-card" style="border-top-color:#16a085">
+      <div class="card-head">
+        <div>
+          <div class="card-title">CleverStaff</div>
+          <div class="card-subtitle">ATS / Recruitment CRM · Київ · <span class="tier-badge tier-2">Рівень 2</span> &nbsp;<span class="risk-badge risk-medium">🟡 Середній ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-B">58</div>
+          <div class="card-tier-lbl" style="color:var(--blue)">Перспективний</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">ATS із гейміфікацією для рекрутингових команд. Оптимізація рутини, CRM кандидатів, автоматизація воронки. Охоплює Європу, Північну Америку, Південно-Східну Азію.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">3 регіони (ЄС / Пн. Америка / ПСА)</span>
+            <span class="tag hl">ATS + CRM продуктовий стек</span>
+            <span class="tag">B2B SaaS · гейміфікація</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+            <span class="tag">Bootstrap / organic growth (без зовн. інвестицій)</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags"><span class="risk-flag">⚠ Обмежені публічні фінансові дані</span><span class="risk-flag">⚠ Конкуренція з Bullhorn, Greenhouse</span></div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Пряма участь у раунді або ангельське/синдикатне інвестування</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$50K–$500K (ангельська/посівна стадія)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Напряму через cleverstaff.net або через синдикат Pragmatech / u.ventures</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">Стратегічна купівля — потенційний об'єкт для поглинання з боку Bullhorn або Greenhouse</span></div>
+          </div>
+        </div>
+        <div class="verdict">Виразна конкурентна перевага (гейміфікація) і міжнародний охват роблять компанію привабливим об'єктом для поглинання. Ранній вхід перед угодою може дати значний приріст вартості.</div>
+      </div>
+    </div>
+
+    <!-- Indigo -->
+    <div class="company-card" style="border-top-color:#8e44ad">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Indigo</div>
+          <div class="card-subtitle">IT Recruitment · засновано 2007 · <span class="tier-badge tier-2">Рівень 2</span> &nbsp;<span class="risk-badge risk-medium">🟡 Середній ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-B">56</div>
+          <div class="card-tier-lbl" style="color:var(--blue)">Перспективний</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">IT-рекрутингове агентство. Розміщує спеціалістів від Junior до CTO рівня в 26 країнах. 99% кандидатів успішно проходять випробувальний термін. Мін. гонорар $5 000 або 15–20% річної зарплати.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">26 країн охоплення</span>
+            <span class="tag hl">99% успішність проходження</span>
+            <span class="tag est">~$2–5M оцінка виручки 2025</span>
+            <span class="tag">50+ фахівців у команді</span>
+            <span class="tag">15–20% комісія від зарплати · мін. гонорар $5K</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:40%"></div></div><div class="bar-val">4/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:70%"></div></div><div class="bar-val">7/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags"><span class="risk-flag">⚠ Приватна компанія — обмежений доступ до фінансів</span><span class="risk-flag">⚠ Залежність від кількох ключових рекрутерів</span></div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Пряма купівля частки / фінансування під майбутній дохід</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$200K–$2M (equity) або $100K+ (RBF)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Переговори напряму через indigotech.io</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">Стратегія консолідації — Indigo як ядро холдингу агентств для подальшого виходу або IPO</span></div>
+          </div>
+        </div>
+        <div class="verdict">Найширший географічний охват серед агентств (26 країн) та виключний показник закриття вакансій (99%). Ідеальне ядро для стратегії консолідації IT-рекрутингових агентств.</div>
+      </div>
+    </div>
+
+    <!-- Skillers -->
+    <div class="company-card" style="border-top-color:#e67e22">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Skillers</div>
+          <div class="card-subtitle">IT Recruitment · засновано 2005 · <span class="tier-badge tier-2">Рівень 2</span> &nbsp;<span class="risk-badge risk-medium">🟡 Середній ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-B">56</div>
+          <div class="card-tier-lbl" style="color:var(--blue)">Перспективний</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Піонер IT-рекрутингу в Україні. 20+ років досвіду, 200+ клієнтів, 1 800+ закритих вакансій. 30% портфеля — міжнародні позиції. Фокус на Middle/Senior/Lead рівнях.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">200+ активних клієнтів</span>
+            <span class="tag hl">1,800+ закритих вакансій</span>
+            <span class="tag est">~$3–6M оцінка виручки 2025</span>
+            <span class="tag">30% міжнародні позиції</span>
+            <span class="tag">20+ років на ринку</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:40%"></div></div><div class="bar-val">4/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags"><span class="risk-flag">⚠ Зрілий бізнес — обмежений органічний потенціал зростання</span><span class="risk-flag">⚠ Зниження попиту у разі закінчення конфлікту</span></div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Придбання контрольного пакету (викуп)</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$500K–$3M (мажоритарна частка)</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Переговори напряму через skillers.tech</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">Стратегія консолідації — 20-річний бренд стає ядром агрегатора агентств</span></div>
+          </div>
+        </div>
+        <div class="verdict">Стабільний бізнес зі стійким грошовим потоком і найдовшою ринковою репутацією серед усіх агентств (20+ років). Найкращий кандидат для стратегії консолідації або фінансового викупу.</div>
+      </div>
+    </div>
+
+    <!-- ArceMa -->
+    <div class="company-card" style="border-top-color:#27ae60">
+      <div class="card-head">
+        <div>
+          <div class="card-title">ArceMa Ukraine</div>
+          <div class="card-subtitle">Транскордонне агентство зайнятості · Ліцензія ЄС<br><span class="tier-badge tier-2">Рівень 2</span> &nbsp;<span class="risk-badge risk-medium">🟡 Середній ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-B">52</div>
+          <div class="card-tier-lbl" style="color:var(--blue)">Перспективний</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Ліцензоване агентство зайнятості в ЄС. Спеціалізація — працевлаштування українців до Словаччини, Польщі, Чехії, Австрії та Німеччини. 7 500+ успішних наймів.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">7 500+ закритих вакансій</span>
+            <span class="tag hl">Ліцензія ЄС (унікальний актив)</span>
+            <span class="tag est">~$1–3M оцінка виручки 2025</span>
+            <span class="tag">6+ країн ЄС · 6+ років досвіду</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">Розбивка балу</div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label">📈 Зростання доходів</div><div class="bar-track"><div class="bar-fill bf-r" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+            <div class="bar-row"><div class="bar-label">🏆 Ринкова позиція</div><div class="bar-track"><div class="bar-fill bf-m" style="width:50%"></div></div><div class="bar-val">5/10</div></div>
+            <div class="bar-row"><div class="bar-label">💰 Інвест. привабл.</div><div class="bar-track"><div class="bar-fill bf-i" style="width:40%"></div></div><div class="bar-val">4/10</div></div>
+            <div class="bar-row"><div class="bar-label">👥 Команда</div><div class="bar-track"><div class="bar-fill bf-t" style="width:60%"></div></div><div class="bar-val">6/10</div></div>
+            <div class="bar-row"><div class="bar-label">🌍 Глобальний охват</div><div class="bar-track"><div class="bar-fill bf-r" style="width:80%"></div></div><div class="bar-val">8/10</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-section-title">⚠️ Ризик-фактори</div>
+          <div class="risk-flags"><span class="risk-flag">⚠ Невеликий масштаб</span><span class="risk-flag">⚠ Залежить від міграційної ситуації</span></div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Придбання бізнесу з ліцензією ЄС (стратегічна купівля)</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$300K–$1.5M</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Переговори напряму через arcema.com.ua</span></div>
+            <div class="entry-row"><span class="entry-key">Цінність ліцензії:</span><span class="entry-val">Ліцензія ЄС має самостійну вартість — дозволяє масштабуватись на нові країни ЄС без переоформлення</span></div>
+          </div>
+        </div>
+        <div class="verdict">Ліцензія ЄС — ключовий актив самостійної цінності. Ідеальний об'єкт для стратегічного покупця у сфері транскордонного працевлаштування або кадрових рішень у країнах ЄС.</div>
+      </div>
+    </div>
+
+  </div><!-- /tier 2 grid -->
+
+  <!-- TIER 3 -->
+  <div class="tier-header">
+    <h3>🥉 Рівень 3 — Ніші, що зростають</h3>
+    <span class="tier-count">3 компанії</span>
+  </div>
+  <div class="cards-grid">
+
+    <!-- StaffingPartner -->
+    <div class="company-card" style="border-top-color:#7f8c8d">
+      <div class="card-head">
+        <div>
+          <div class="card-title">StaffingPartner</div>
+          <div class="card-subtitle">IT Staffing / RPO (аутсорсинг рекрутингу) · засновано 2018 · <span class="tier-badge tier-3">Рівень 3</span> &nbsp;<span class="risk-badge risk-medium">🟡 Середній ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-C">51</div>
+          <div class="card-tier-lbl" style="color:var(--orange)">Нішевий</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Одне з провідних IT-рекрутингових агентств Європи зі штаб-квартирою у Львові. 160 співробітників, спеціалізація на складних технічних позиціях по всьому світу.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">160 співробітників</span>
+            <span class="tag est">~$5–10M оцінка виручки 2025</span>
+            <span class="tag">Глобальна клієнтська база</span>
+            <span class="tag">RPO (аутсорсинг рекрутингу) — ключова послуга</span>
+            <span class="tag">Штаб-квартира: Львів (низький ризик)</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+          </div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Придбання або стратегічне партнерство</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$300K–$2M</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Переговори через staffingpartner.eu</span></div>
+            <div class="entry-row"><span class="entry-key">Альт. шляхи:</span><span class="entry-val">Консолідація — операційна ланка у портфелі агентств</span></div>
+          </div>
+        </div>
+        <div class="verdict">Стабільна операційна компанія у найбезпечнішому регіоні України (Львів). Добра опорна точка для стратегії консолідації на ринку IT-рекрутингу.</div>
+      </div>
+    </div>
+
+    <!-- Alcor -->
+    <div class="company-card" style="border-top-color:#1abc9c">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Alcor</div>
+          <div class="card-subtitle">EOR + IT Recruitment · Київ · <span class="tier-badge tier-3">Рівень 3</span> &nbsp;<span class="risk-badge risk-medium">🟡 Середній ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-C">51</div>
+          <div class="card-tier-lbl" style="color:var(--orange)">Нішевий</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">Комплексне рішення для міжнародних компаній: Employer of Record (EOR) та IT-рекрутинг в Україні. Дозволяє іноземним компаніям наймати в Україні без відкриття юридичної особи.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">EOR + Recruitment (подвійний продукт)</span>
+            <span class="tag est">~$3–7M оцінка виручки 2025</span>
+            <span class="tag">Глобальні B2B клієнти</span>
+            <span class="tag">Конкурент: Deel, Remote.com у сегменті EOR</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+          </div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Пряма участь в equity / стратегічна купівля</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$200K–$1.5M</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Переговори напряму з командою Alcor</span></div>
+            <div class="entry-row"><span class="entry-key">Стратег. покупці:</span><span class="entry-val">Потенційний об'єкт для поглинання з боку Deel, Remote або інших глобальних EOR-платформ</span></div>
+          </div>
+        </div>
+        <div class="verdict">Комбінація EOR + рекрутинг є рідкісною і привабливою для глобальних HR-платформ, що шукають плацдарм в Україні. Висока стратегічна цінність при низькій поточній оцінці.</div>
+      </div>
+    </div>
+
+    <!-- Remote Recruit -->
+    <div class="company-card" style="border-top-color:#e74c3c">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Remote Recruit</div>
+          <div class="card-subtitle">AI Video Recruitment · Remote-first · <span class="tier-badge tier-3">Рівень 3</span> &nbsp;<span class="risk-badge risk-high">🔴 Високий ризик</span></div>
+        </div>
+        <div class="card-score-box">
+          <div class="card-score-big score-C">53</div>
+          <div class="card-tier-lbl" style="color:var(--orange)">Нішевий</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-section-title">Опис</div>
+          <div class="card-desc">AI-платформа для підбору та управління віддаленими спеціалістами з України. Відео-інтерв'ю, автоматизований скринінг, профілі кандидатів для глобальних роботодавців.</div>
+        </div>
+        <div>
+          <div class="card-section-title">Ключові метрики</div>
+          <div class="tags-row">
+            <span class="tag hl">AI-powered відео скринінг</span>
+            <span class="tag hl">Глобальні роботодавці</span>
+            <span class="tag hl">Pre-revenue / Pre-seed стадія (2025)</span>
+            <span class="tag">Remote-first модель</span>
+            <span class="tag">Фінансові дані не розголошуються</span>
+          </div>
+        </div>
+        <div>
+          <div class="invest-box-title">💰 Як інвестувати</div>
+          <div class="invest-box">
+            <div class="entry-row"><span class="entry-key">Механізм:</span><span class="entry-val">Ангельське / Pre-seed інвестування</span></div>
+            <div class="entry-row"><span class="entry-key">Мін. тікет:</span><span class="entry-val">$25K–$250K</span></div>
+            <div class="entry-row"><span class="entry-key">Структура:</span><span class="entry-val">Через remoterecruit.com або AngelList Ukraine</span></div>
+            <div class="entry-row"><span class="entry-key">Стратег. покупці:</span><span class="entry-val">Потенційний об'єкт для поглинання глобальними HR-tech платформами, що шукають AI-відео компонент</span></div>
+          </div>
+        </div>
+        <div class="verdict">Рання стадія з виразною AI-відмінністю і перспективним ринком. Підходить для інвесторів з апетитом до ризику або як частина диверсифікованого HR-tech портфеля.</div>
+      </div>
+    </div>
+
+  </div><!-- /tier 3 grid -->
+</div><!-- /profiles section -->
+
+<!-- ── PROGRAMS ── -->
+<div class="section" id="programs">
+  <div class="section-title"><span class="icon">🏦</span>Активні інвестиційні фонди та програми</div>
+  <div class="section-desc">Відкриті програми, що надають зменшення ризику та можливості спільного інвестування в HR/Tech активі в Україні.</div>
+  <div class="table-wrap">
+    <table class="prog-table">
+      <thead><tr><th>Фонд / Програма</th><th>Розмір</th><th>Фокус</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pracuj Ventures</strong></td><td>Активний венчурний фонд</td><td>HR-tech, платформи зайнятості, розширення у ЦСЄ</td><td>✅ Активний (PeopleForce — портфельна)</td></tr>
+        <tr><td><strong>Pragmatech Ventures</strong></td><td>$500K–$2M / угода</td><td>B2B SaaS, HR-tech, ЦСЄ</td><td>✅ Активний (Hurma System — портфельна)</td></tr>
+        <tr><td><strong>u.ventures</strong></td><td>Ранні стадії</td><td>Українські технологічні стартапи</td><td>✅ Активний — партнер зі спільного інвестування</td></tr>
+        <tr><td><strong>Vesna Capital</strong></td><td>$10M</td><td>Українські tech-компанії ранніх стадій</td><td>🔵 Активне розгортання (2024–2025)</td></tr>
+        <tr><td><strong>Horizon Capital</strong></td><td>PE / Growth</td><td>Зрілі українські tech-компанії (Jooble)</td><td>✅ Активний — вторинний ринок</td></tr>
+        <tr><td><strong>Ukrainian Startup Fund</strong></td><td>Гранти до $75K</td><td>Ранні стадії всіх секторів</td><td>✅ Завжди відкритий</td></tr>
+        <tr><td><strong>Google for Startups Ukraine</strong></td><td>До $100K без розмивання частки</td><td>Tech-стартапи + хмарні кредити $350K</td><td>✅ Відкритий 2025</td></tr>
+        <tr><td><strong>Roosh Ventures / Green Flag</strong></td><td>Посівна стадія</td><td>Tech-компанії з українськими засновниками</td><td>✅ Активні синдикати</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── STRATEGIES ── -->
+<div class="section" id="strategies">
+  <div class="section-title"><span class="icon">🎯</span>Інвестиційні стратегії</div>
+  <div class="section-desc">6 основних підходів для входу в ринок HR/Recruitment України.</div>
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="strategy-icon">🏗️</div>
+      <div class="strategy-title">Венчурне інвестування (VC)</div>
+      <div class="strategy-desc">Участь у раундах seed / Pre-Series A через українські та міжнародні фонди. Найкраще підходить для HR-tech стартапів із великим адресним ринком.</div>
+      <div class="strategy-examples">
+        <div class="strategy-example">Pracuj Ventures → PeopleForce (лід-інвестор)</div>
+        <div class="strategy-example">Pragmatech Ventures → Hurma System</div>
+        <div class="strategy-example">u.ventures, Dnipro VC — синдикати</div>
+      </div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">📈</div>
+      <div class="strategy-title">Публічні акції (Indirect)</div>
+      <div class="strategy-desc">Непряма ліквідна експозиція через акції публічних компаній, що вже інвестували в українські job board активи.</div>
+      <div class="strategy-examples">
+        <div class="strategy-example">Grupa Pracuj (GPW: PRC) → Work.ua + Robota.ua</div>
+        <div class="strategy-example">Horizon Capital → Jooble (міноритарна частка)</div>
+      </div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🤝</div>
+      <div class="strategy-title">M&A та стратегічне придбання</div>
+      <div class="strategy-desc">Повне або мажоритарне поглинання агентств або платформ. Рекомендовані консультанти: KPMG Ukraine, Dentons, Redcliffe Partners.</div>
+      <div class="strategy-examples">
+        <div class="strategy-example">Skillers, Indigo — привабливі для поглинання PE-фондами</div>
+        <div class="strategy-example">CleverStaff, Alcor — об'єкти стратегічних поглинань</div>
+      </div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🔄</div>
+      <div class="strategy-title">Стратегія консолідації</div>
+      <div class="strategy-desc">Придбання і об'єднання кількох IT-рекрутингових агентств у холдинг для кратного збільшення EBITDA та виходу через PE або стратегічний продаж.</div>
+      <div class="strategy-examples">
+        <div class="strategy-example">Ядро: Skillers або Indigo (бренд + база)</div>
+        <div class="strategy-example">+ 2–3 бутікових агентства (MoveUp, talentC)</div>
+        <div class="strategy-example">Exit через PE/стратег. покупець за 3–5 років</div>
+      </div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🏦</div>
+      <div class="strategy-title">Фінансування під майбутній дохід</div>
+      <div class="strategy-desc">Боргове фінансування під майбутній дохід без розмивання частки власників. Підходить для агентств зі стабільними RPO-контрактами (аутсорсинг рекрутингу).</div>
+      <div class="strategy-examples">
+        <div class="strategy-example">Агентства з ретейнерними контрактами</div>
+        <div class="strategy-example">RPO-угоди (аутсорсинг рекрутингу) на 12+ місяців</div>
+      </div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🌱</div>
+      <div class="strategy-title">Angel / Синдикатне інвестування</div>
+      <div class="strategy-desc">Ангельські угоди через українські синдикати. Менший тікет, широка диверсифікація на ранніх стадіях HR-tech.</div>
+      <div class="strategy-examples">
+        <div class="strategy-example">Vesna Capital ($10M фонд, активний 2024–25)</div>
+        <div class="strategy-example">Roosh Ventures, Green Flag Ventures</div>
+        <div class="strategy-example">Ukrainian Startup Fund (держпрограма)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RISKS ── -->
+<div class="section" id="risks">
+  <div class="section-title"><span class="icon">⚖️</span>Ризики та можливості</div>
+  <div class="section-desc">Ключові фактори, що впливають на інвестиційні рішення в українському HR-секторі.</div>
+  <div class="risks-grid">
+    <div class="risk-card">
+      <div class="risk-card-title" style="color:var(--red)">⚠️ Ключові ризики</div>
+      <div class="risk-item"><span class="risk-dot rd-bad"></span><div><strong>Геополітичний ризик</strong> — тривалий конфлікт впливає на операційну стабільність і довіру інвесторів</div></div>
+      <div class="risk-item"><span class="risk-dot rd-bad"></span><div><strong>Відтік кадрів (brain drain)</strong> — частина спеціалістів залишила Україну, хоча тенденція сповільнюється (-10% у 2024)</div></div>
+      <div class="risk-item"><span class="risk-dot rd-bad"></span><div><strong>Дисбаланс зарплатних очікувань</strong> — 40%+ роботодавців не можуть закрити вакансії через різницю у вимогах</div></div>
+      <div class="risk-item"><span class="risk-dot rd-bad"></span><div><strong>Валютний та регуляторний ризик</strong> — коливання гривні, зміни у трудовому законодавстві</div></div>
+      <div class="risk-item"><span class="risk-dot rd-bad"></span><div><strong>Концентрація ринку</strong> — Work.ua / Robota.ua під Grupa Pracuj зменшують кількість незалежних гравців</div></div>
+      <div class="risk-item"><span class="risk-dot rd-bad"></span><div><strong>Конкуренція глобальних платформ</strong> — LinkedIn, Indeed, Deel продовжують тиснути на місцевих гравців</div></div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-card-title" style="color:var(--green)">🚀 Ключові можливості</div>
+      <div class="risk-item"><span class="risk-dot rd-good"></span><div><strong>Реконструкція та євроінтеграція</strong> — $55 млрд міжнародної допомоги у 2025 стимулюють попит на HR-партнерів</div></div>
+      <div class="risk-item"><span class="risk-dot rd-good"></span><div><strong>Бум дистанційного найму</strong> — +38% зростання транскордонного найму у 2025; Україна — ідеальний постачальник кадрів</div></div>
+      <div class="risk-item"><span class="risk-dot rd-good"></span><div><strong>Цінова перевага</strong> — розробники коштують на 40–70% дешевше, ніж у Зах. Європі чи США</div></div>
+      <div class="risk-item"><span class="risk-dot rd-good"></span><div><strong>AI-трансформація HR</strong> — ранній вхід у HR-tech дає значну перевагу на CEE-ринку</div></div>
+      <div class="risk-item"><span class="risk-dot rd-good"></span><div><strong>VC-активність зростає</strong> — $50M+ у tech у 2024 проти $6.9M у 2023</div></div>
+      <div class="risk-item"><span class="risk-dot rd-good"></span><div><strong>Ринок консолідується</strong> — стратегії консолідації можуть дати 3–5x повернення через 3–5 років</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+
+<script>
+const companies = [
+  { rank:1,  name:"PeopleForce",    type:"HR-tech SaaS",       r:9,m:7,i:9,t:8,g:7, score:82, tier:1, risk:"low"    },
+  { rank:2,  name:"Jooble",         type:"Job Aggregator",     r:8,m:8,i:7,t:9,g:9, score:80, tier:1, risk:"low"    },
+  { rank:3,  name:"Work.ua",        type:"Job Board",          r:7,m:9,i:8,t:7,g:5, score:77, tier:1, risk:"low"    },
+  { rank:4,  name:"Robota.ua",      type:"Job Board",          r:6,m:8,i:8,t:7,g:5, score:77, tier:1, risk:"low"    },
+  { rank:5,  name:"Hurma System",   type:"HRM / ATS SaaS",     r:7,m:6,i:6,t:7,g:5, score:63, tier:2, risk:"medium" },
+  { rank:6,  name:"CleverStaff",    type:"ATS / Recruit CRM",  r:5,m:6,i:5,t:7,g:7, score:58, tier:2, risk:"medium" },
+  { rank:7,  name:"Indigo",         type:"IT Recruitment",     r:5,m:6,i:4,t:7,g:8, score:56, tier:2, risk:"medium" },
+  { rank:8,  name:"Skillers",       type:"IT Recruitment",     r:5,m:6,i:4,t:8,g:6, score:56, tier:2, risk:"medium" },
+  { rank:9,  name:"ArceMa Ukraine", type:"Cross-Border Staff.",r:5,m:5,i:4,t:6,g:8, score:52, tier:2, risk:"medium" },
+  { rank:10, name:"Remote Recruit", type:"AI Video Hiring",    r:6,m:4,i:5,t:5,g:8, score:53, tier:3, risk:"high"   },
+  { rank:11, name:"Alcor",          type:"EOR + IT Recruit.",  r:5,m:5,i:4,t:6,g:7, score:51, tier:3, risk:"medium" },
+  { rank:12, name:"StaffingPartner",type:"IT Staffing / RPO",  r:5,m:5,i:4,t:6,g:7, score:51, tier:3, risk:"medium" },
+];
+
+function tierBadge(t){
+  if(t===1) return '<span class="tier-badge tier-1">Рівень 1</span>';
+  if(t===2) return '<span class="tier-badge tier-2">Рівень 2</span>';
+  return '<span class="tier-badge tier-3">Рівень 3</span>';
+}
+function riskBadge(r){
+  if(r==="low")    return '<span class="risk-badge risk-low">🟢 Низький</span>';
+  if(r==="medium") return '<span class="risk-badge risk-medium">🟡 Середній</span>';
+  return '<span class="risk-badge risk-high">🔴 Високий</span>';
+}
+function scoreClass(s){ return s>=75?"score-A":s>=55?"score-B":"score-C"; }
+
+function renderTable(data){
+  document.getElementById('rankBody').innerHTML = data.map((c,i)=>`
+    <tr>
+      <td style="color:var(--muted);font-weight:600">${i+1}</td>
+      <td style="font-weight:600">${c.name}</td>
+      <td style="font-size:12px;color:var(--muted)">${c.type}</td>
+      <td><span class="${scoreClass(c.r*10)}">${c.r}/10</span></td>
+      <td><span class="${scoreClass(c.m*10)}">${c.m}/10</span></td>
+      <td><span class="${scoreClass(c.i*10)}">${c.i}/10</span></td>
+      <td><span class="${scoreClass(c.t*10)}">${c.t}/10</span></td>
+      <td><span class="${scoreClass(c.g*10)}">${c.g}/10</span></td>
+      <td>
+        <span class="${scoreClass(c.score)}" style="font-size:18px;font-weight:800">${c.score}</span>
+        <div style="height:4px;background:var(--bg3);border-radius:2px;margin-top:3px;width:60px">
+          <div style="height:100%;width:${c.score}%;background:var(--blue);border-radius:2px"></div>
+        </div>
+      </td>
+      <td>${tierBadge(c.tier)}</td>
+      <td>${riskBadge(c.risk)}</td>
+    </tr>`).join('');
+}
+
+let sortDir={};
+function sortTable(col){
+  const keys=['rank','name','type','r','m','i','t','g','score'];
+  const key=keys[col]; if(!key) return;
+  const dir=sortDir[col]==='asc'?'desc':'asc'; sortDir[col]=dir;
+  const s=[...companies].sort((a,b)=>{
+    const av=a[key],bv=b[key];
+    if(typeof av==='string') return dir==='asc'?av.localeCompare(bv):bv.localeCompare(av);
+    return dir==='asc'?av-bv:bv-av;
+  });
+  renderTable(s);
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function(){ renderTable(companies); });
+} else {
+  renderTable(companies);
+}
+</script>
+</body>
+</html>
